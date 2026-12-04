@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-muted: #f4f4f1;
+  --color-muted-foreground: #7a7a6e;
+  --color-accent: #f4f4f1;
+  --color-accent-foreground: #0a0a0a;
+  --color-border: #e5e5e5;
+}
+
+:root {
+  --ps-paper: #ffffff;
+  --ps-ink: #000000;
+  --ps-accent-yellow: #fbe353;
+  --ps-accent-red: #ff5159;
+  --ps-muted-ink: #7a7a6e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-barlow {
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-noka {
+  font-family: 'Noka', 'Space Grotesk', sans-serif;
+}
+
+.font-dirtyline {
+  font-family: 'Dirtyline 36Daysoftype 2022', 'Syne', sans-serif;
+}
+
+.font-shooting-star {
+  font-family: 'Shooting Star', 'Knewave', cursive;
+}
+
+.font-raleway {
+  font-family: 'Raleway', sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-vietnam {
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation-direction: reverse;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tv-float {
+  0%,
+  100% {
+    transform: translate3d(
+        calc(var(--float-x, 8px) * -0.5),
+        calc(var(--float-y, 22px) * 0.45),
+        0
+      )
+      rotate(calc(var(--float-r, 1.2deg) * -0.5));
+  }
+  50% {
+    transform: translate3d(
+        calc(var(--float-x, 8px) * 0.5),
+        calc(var(--float-y, 22px) * -0.55),
+        0
+      )
+      rotate(calc(var(--float-r, 1.2deg) * 0.5));
+  }
+}
+
+.animate-tv-float {
+  animation: tv-float var(--float-duration, 8.5s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tv-float {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars while preserving horizontal scroll on carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

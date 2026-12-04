@@ -1,0 +1,209 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Play Staples",
+    "theme_version": "1.0.0",
+    "theme_author": "Play Staples Studio",
+    "theme_documentation_url": "https://playstaples.com",
+    "theme_support_url": "https://playstaples.com/pages/contact"
+  },
+  {
+    "name": "Brand Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "paper_color",
+        "label": "Paper background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "ink_color",
+        "label": "Ink and border color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "accent_yellow_color",
+        "label": "Primary accent yellow",
+        "default": "#fbe353"
+      },
+      {
+        "type": "color",
+        "id": "accent_red_color",
+        "label": "Hover and highlight red",
+        "default": "#ff5159"
+      },
+      {
+        "type": "color",
+        "id": "muted_ink_color",
+        "label": "Muted label ink",
+        "default": "#7a7a6e"
+      }
+    ]
+  },
+  {
+    "name": "Shopify Storefront",
+    "settings": [
+      {
+        "type": "url",
+        "id": "store_url",
+        "label": "Storefront checkout base URL",
+        "info": "Leave empty when running inside the active Shopify domain, or set your myshopify.com URL for external hosting."
+      },
+      {
+        "type": "text",
+        "id": "currency_symbol",
+        "label": "Currency symbol",
+        "default": "₹"
+      },
+      {
+        "type": "collection",
+        "id": "catalog_collection",
+        "label": "Vehicle catalog collection",
+        "info": "Maps product handles to Shopify variant IDs for cart permalink checkout."
+      }
+    ]
+  },
+  {
+    "name": "Announcement & Studio Info",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Marquee announcement text",
+        "default": "KONKAN GHATS ✕  BOMBAY DREAMS ✕  LADAKH NIGHTS ✕  JAIPUR SKIES ✕  VAGATOR SURF ✕  SOURCED FROM NATURE ✕  BUILT FOR THE FUTURE ✕  SOLID HARDWOOD ✕  "
+      },
+      {
+        "type": "text",
+        "id": "contact_location",
+        "label": "Workshop location",
+        "default": "Mumbai, India"
+      },
+      {
+        "type": "text",
+        "id": "contact_hours_days",
+        "label": "Office days",
+        "default": "Monday to Friday"
+      },
+      {
+        "type": "text",
+        "id": "contact_hours_time",
+        "label": "Office hours",
+        "default": "10 AM to 6 PM IST"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Contact email",
+        "default": "hello@playstaples.com"
+      },
+      {
+        "type": "text",
+        "id": "contact_phone",
+        "label": "Contact phone",
+        "default": "+91 85919 34348"
+      }
+    ]
+  },
+  {
+    "name": "Delivery, Reviews & Footer",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "delivery_shipping",
+        "label": "Delivery shipping copy",
+        "default": "Orders leave Mumbai within 2 to 3 business days and arrive in 4 to 7 days across India."
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_replacements",
+        "label": "Delivery replacement policy",
+        "default": "If a piece arrives damaged, send photos within 7 days of delivery for a free replacement."
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_wood_care",
+        "label": "Wood care instructions",
+        "default": "Wipe gently with a dry or slightly damp cloth. Keep away from standing water so the wood and paint last."
+      },
+      {
+        "type": "text",
+        "id": "reviews_heading",
+        "label": "Customer reviews heading",
+        "default": "Customer Reviews"
+      },
+      {
+        "type": "text",
+        "id": "write_review_label",
+        "label": "Write review button label",
+        "default": "Write a Review"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_title",
+        "label": "Footer newsletter heading",
+        "default": "Stay in the loop"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_subtitle",
+        "label": "Footer newsletter subtitle",
+        "default": "Subscribe for new releases and restocks"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_placeholder",
+        "label": "Footer email placeholder",
+        "default": "Enter your email address"
+      },
+      {
+        "type": "text",
+        "id": "footer_subscribed_heading",
+        "label": "Newsletter confirmation heading",
+        "default": "Welcome to PlayStaples"
+      },
+      {
+        "type": "textarea",
+        "id": "footer_subscribed_message",
+        "label": "Newsletter confirmation message",
+        "default": "We have added your email to our list for Series 01 updates and releases."
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright_owner",
+        "label": "Copyright owner name",
+        "default": "PlayStaples Studio"
+      }
+    ]
+  },
+  {
+    "name": "About Page",
+    "settings": [
+      {
+        "type": "text",
+        "id": "about_page_eyebrow",
+        "label": "About eyebrow",
+        "default": "About"
+      },
+      {
+        "type": "text",
+        "id": "about_page_subtitle",
+        "label": "About subtitle",
+        "default": "Play Staples Workshop"
+      },
+      {
+        "type": "text",
+        "id": "about_page_title",
+        "label": "About main title",
+        "default": "OUR STORY AND CRAFT"
+      },
+      {
+        "type": "textarea",
+        "id": "about_page_description",
+        "label": "About intro paragraph",
+        "default": "Explore every chapter of Play Staples across original materials, Indian local makers, open-ended wooden play, sustainability, and box-to-track packaging."
+      }
+    ]
+  }
+]

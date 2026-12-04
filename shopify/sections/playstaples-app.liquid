@@ -1,0 +1,497 @@
+{% comment %}
+  Play Staples Online Store 2.0 Section Bridge
+  Renders the #shopify-theme-settings runtime JSON read by src/config/ThemeContext.tsx
+  so merchants can customize colors, copy, and product variant checkout links directly
+  inside the Shopify Theme Editor without rebuilding React.
+{% endcomment %}
+
+{%- assign active_collection = section.settings.collection | default: settings.catalog_collection -%}
+{%- if active_collection == blank -%}
+  {%- assign active_collection = collections['all'] -%}
+{%- endif -%}
+
+<script type="application/json" id="shopify-theme-settings">
+{
+  "shopify": {
+    "storeUrl": {{ settings.store_url | default: shop.url | json }},
+    "currencySymbol": {{ settings.currency_symbol | default: '₹' | json }},
+    "variantMap": {
+      {%- if active_collection != blank -%}
+        {%- for product in active_collection.products limit: 50 -%}
+          {{ product.handle | json }}: {{ product.selected_or_first_available_variant.id | append: '' | json }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    }
+  },
+  "colors": {
+    "paper": {{ settings.paper_color | default: '#ffffff' | json }},
+    "ink": {{ settings.ink_color | default: '#000000' | json }},
+    "accentYellow": {{ settings.accent_yellow_color | default: '#fbe353' | json }},
+    "accentRed": {{ settings.accent_red_color | default: '#ff5159' | json }},
+    "mutedInk": {{ settings.muted_ink_color | default: '#7a7a6e' | json }}
+  },
+  "announcement": {
+    "text": {{ settings.announcement_text | json }}
+  },
+  "hero": {
+    "headlineFirst": {{ section.settings.hero_headline_first | json }},
+    "headlineSecond": {{ section.settings.hero_headline_second | json }},
+    "defaultAccent": {{ section.settings.hero_default_accent | json }},
+    "carProductId": {{ section.settings.hero_car_product_id | json }},
+    "viewAllLabel": {{ section.settings.hero_view_all_label | json }}
+  },
+  "seriesHeader": {
+    "eyebrow": {{ section.settings.series_eyebrow | json }},
+    "subtitle": {{ section.settings.series_subtitle | json }},
+    "title": {{ section.settings.series_title | json }}
+  },
+  "taxisSpotlight": {
+    "topLeftLabel": {{ section.settings.taxis_top_left_label | json }},
+    "badgeLabel": {{ section.settings.taxis_badge_label | json }},
+    "topRightLabel": {{ section.settings.taxis_top_right_label | json }},
+    "calloutTop": {{ section.settings.taxis_callout_top | json }},
+    "calloutBottomLine1": {{ section.settings.taxis_callout_line1 | json }},
+    "calloutBottomLine2": {{ section.settings.taxis_callout_line2 | json }},
+    "calloutBottomLine3": {{ section.settings.taxis_callout_line3 | json }},
+    "titleFirst": {{ section.settings.taxis_title_first | json }},
+    "titleSecond": {{ section.settings.taxis_title_second | json }},
+    "productId": {{ section.settings.taxis_product_id | json }}
+  },
+  "collabsSection": {
+    "leftHeading": {{ section.settings.collabs_left_heading | json }},
+    "rightHeading": {{ section.settings.collabs_right_heading | json }},
+    "leftLabel": {{ section.settings.collabs_left_label | json }},
+    "rightLabel": {{ section.settings.collabs_right_label | json }}
+  },
+  "philosophy": {
+    "leadEyebrow": {{ section.settings.philosophy_eyebrow | json }},
+    "leadHeadline": {{ section.settings.philosophy_headline | json }}{%- if section.blocks.size > 0 -%},
+    "pillars": [
+      {%- for block in section.blocks -%}
+        {
+          "label": {{ block.settings.label | json }},
+          "title": {{ block.settings.title | json }},
+          "copy": {{ block.settings.copy | json }}
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]{%- endif -%}
+  },
+  "packaging": {
+    "heading": {{ section.settings.packaging_heading | json }}
+  },
+  "taxisPage": {
+    "eyebrow": {{ section.settings.taxis_page_eyebrow | json }},
+    "subtitle": {{ section.settings.taxis_page_subtitle | json }},
+    "title": {{ section.settings.taxis_page_title | json }}
+  },
+  "loamPage": {
+    "eyebrow": {{ section.settings.loam_page_eyebrow | json }},
+    "subtitle": {{ section.settings.loam_page_subtitle | json }},
+    "title": {{ section.settings.loam_page_title | json }},
+    "leadQuestion": {{ section.settings.loam_lead_question | json }},
+    "exhibitionNote": {{ section.settings.loam_exhibition_note | json }}
+  },
+  "aboutPage": {
+    "eyebrow": {{ settings.about_page_eyebrow | default: 'About' | json }},
+    "subtitle": {{ settings.about_page_subtitle | default: 'Play Staples Workshop' | json }},
+    "title": {{ settings.about_page_title | default: 'OUR STORY AND CRAFT' | json }},
+    "description": {{ settings.about_page_description | json }}
+  },
+  "contactPage": {
+    "title": {{ section.settings.contact_title | json }},
+    "location": {{ settings.contact_location | default: 'Mumbai, India' | json }},
+    "hoursDays": {{ settings.contact_hours_days | default: 'Monday to Friday' | json }},
+    "hoursTime": {{ settings.contact_hours_time | default: '10 AM to 6 PM IST' | json }},
+    "email": {{ settings.contact_email | default: 'hello@playstaples.com' | json }},
+    "phone": {{ settings.contact_phone | default: '+91 85919 34348' | json }},
+    "submitLabel": {{ section.settings.contact_submit_label | json }}
+  },
+  "productTemplate": {
+    "backLabel": {{ section.settings.product_back_label | json }},
+    "addToCartLabel": {{ section.settings.product_add_to_cart_label | json }},
+    "addedToCartLabel": {{ section.settings.product_added_to_cart_label | json }},
+    "relatedSeriesHeading": {{ section.settings.product_related_series_heading | json }},
+    "relatedCollabHeading": {{ section.settings.product_related_collab_heading | json }},
+    "deliveryShipping": {{ settings.delivery_shipping | json }},
+    "deliveryReplacements": {{ settings.delivery_replacements | json }},
+    "deliveryWoodCare": {{ settings.delivery_wood_care | json }},
+    "reviewsHeading": {{ settings.reviews_heading | json }},
+    "writeReviewLabel": {{ settings.write_review_label | json }}
+  },
+  "footer": {
+    "newsletterTitle": {{ settings.footer_newsletter_title | json }},
+    "newsletterSubtitle": {{ settings.footer_newsletter_subtitle | json }},
+    "newsletterPlaceholder": {{ settings.footer_newsletter_placeholder | json }},
+    "subscribedHeading": {{ settings.footer_subscribed_heading | json }},
+    "subscribedMessage": {{ settings.footer_subscribed_message | json }},
+    "copyrightOwner": {{ settings.footer_copyright_owner | default: shop.name | json }}
+  }
+}
+</script>
+
+<div id="root" data-shopify-section-id="{{ section.id }}"></div>
+
+{%- if section.settings.stylesheet_asset != blank -%}
+  {{ section.settings.stylesheet_asset | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- if section.settings.script_asset != blank -%}
+  <script type="module" src="{{ section.settings.script_asset | asset_url }}"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Play Staples Storefront",
+  "tag": "section",
+  "class": "playstaples-storefront-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Built Vite Assets"
+    },
+    {
+      "type": "text",
+      "id": "script_asset",
+      "label": "Compiled JS filename in Shopify assets",
+      "default": "playstaples-app.js"
+    },
+    {
+      "type": "text",
+      "id": "stylesheet_asset",
+      "label": "Compiled CSS filename in Shopify assets",
+      "default": "playstaples-app.css"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Products collection for variant lookup"
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_headline_first",
+      "label": "Hero headline part 1",
+      "default": "Kaali  -  "
+    },
+    {
+      "type": "text",
+      "id": "hero_headline_second",
+      "label": "Hero headline part 2",
+      "default": "peeli"
+    },
+    {
+      "type": "select",
+      "id": "hero_default_accent",
+      "label": "Hero wordmark default accent",
+      "options": [
+        { "value": "yellow", "label": "Taxi Yellow" },
+        { "value": "black", "label": "Solid Ink" }
+      ],
+      "default": "yellow"
+    },
+    {
+      "type": "text",
+      "id": "hero_car_product_id",
+      "label": "Featured hero car product handle",
+      "default": "kaali-peeli"
+    },
+    {
+      "type": "text",
+      "id": "hero_view_all_label",
+      "label": "Hero secondary action label",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Series 01 & Spotlight"
+    },
+    {
+      "type": "text",
+      "id": "series_eyebrow",
+      "label": "Series eyebrow",
+      "default": "The Collections"
+    },
+    {
+      "type": "text",
+      "id": "series_subtitle",
+      "label": "Series subtitle",
+      "default": "Colour and Terrain Series"
+    },
+    {
+      "type": "text",
+      "id": "series_title",
+      "label": "Series title",
+      "default": "SERIES 01, INDIAN TERRAIN VEHICLES"
+    },
+    {
+      "type": "text",
+      "id": "taxis_top_left_label",
+      "label": "Spotlight top left label",
+      "default": "Taxis of the World"
+    },
+    {
+      "type": "text",
+      "id": "taxis_badge_label",
+      "label": "Spotlight center badge",
+      "default": "SPECIAL EDITION"
+    },
+    {
+      "type": "text",
+      "id": "taxis_top_right_label",
+      "label": "Spotlight top right label",
+      "default": "Bombay Taxi"
+    },
+    {
+      "type": "text",
+      "id": "taxis_callout_top",
+      "label": "Spotlight callout top line",
+      "default": "Magnetic Detachable"
+    },
+    {
+      "type": "text",
+      "id": "taxis_callout_line1",
+      "label": "Spotlight callout bottom line 1",
+      "default": "Handcrafted"
+    },
+    {
+      "type": "text",
+      "id": "taxis_callout_line2",
+      "label": "Spotlight callout bottom line 2",
+      "default": "Wooden Toy"
+    },
+    {
+      "type": "text",
+      "id": "taxis_callout_line3",
+      "label": "Spotlight callout bottom line 3",
+      "default": "Luggage Carrier"
+    },
+    {
+      "type": "text",
+      "id": "taxis_title_first",
+      "label": "Spotlight title first word",
+      "default": "Kaali "
+    },
+    {
+      "type": "text",
+      "id": "taxis_title_second",
+      "label": "Spotlight title second word",
+      "default": "Peeli"
+    },
+    {
+      "type": "text",
+      "id": "taxis_product_id",
+      "label": "Spotlight product handle",
+      "default": "kaali-peeli"
+    },
+    {
+      "type": "header",
+      "content": "Collaborations & Philosophy"
+    },
+    {
+      "type": "text",
+      "id": "collabs_left_heading",
+      "label": "Collaborations left heading",
+      "default": "COLLABS"
+    },
+    {
+      "type": "text",
+      "id": "collabs_right_heading",
+      "label": "Collaborations right heading",
+      "default": "SPECIALS"
+    },
+    {
+      "type": "text",
+      "id": "collabs_left_label",
+      "label": "Collaborations left badge",
+      "default": "Method and Loam"
+    },
+    {
+      "type": "text",
+      "id": "collabs_right_label",
+      "label": "Specials right badge",
+      "default": "Kaali-Peeli Taxi"
+    },
+    {
+      "type": "text",
+      "id": "philosophy_eyebrow",
+      "label": "Philosophy eyebrow",
+      "default": "Designed for Play"
+    },
+    {
+      "type": "text",
+      "id": "philosophy_headline",
+      "label": "Philosophy headline",
+      "default": "Engineered to stay."
+    },
+    {
+      "type": "text",
+      "id": "packaging_heading",
+      "label": "Packaging section heading",
+      "default": "PACKAGING"
+    },
+    {
+      "type": "header",
+      "content": "Sub-Pages & Product Template"
+    },
+    {
+      "type": "text",
+      "id": "taxis_page_eyebrow",
+      "label": "Taxis page eyebrow",
+      "default": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "taxis_page_subtitle",
+      "label": "Taxis page subtitle",
+      "default": "Taxis of the World"
+    },
+    {
+      "type": "text",
+      "id": "taxis_page_title",
+      "label": "Taxis page title",
+      "default": "SPECIAL EDITION TAXIS OF THE WORLD"
+    },
+    {
+      "type": "text",
+      "id": "loam_page_eyebrow",
+      "label": "Collaborations page eyebrow",
+      "default": "The Collaborations"
+    },
+    {
+      "type": "text",
+      "id": "loam_page_subtitle",
+      "label": "Collaborations page subtitle",
+      "default": "Method Art, New Delhi"
+    },
+    {
+      "type": "text",
+      "id": "loam_page_title",
+      "label": "Collaborations page title",
+      "default": "LOAM X PLAY STAPLES"
+    },
+    {
+      "type": "textarea",
+      "id": "loam_lead_question",
+      "label": "Collaborations lead sentence",
+      "default": "What happens when an artist is handed not a blank canvas, but a vehicle?"
+    },
+    {
+      "type": "textarea",
+      "id": "loam_exhibition_note",
+      "label": "Collaborations closing note",
+      "default": "Each wooden sedan is shaped in India from natural beechwood and painted once by its participating artist for LOAM at Method Art, New Delhi."
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Contact page headline",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "contact_submit_label",
+      "label": "Contact submit label",
+      "default": "Submit"
+    },
+    {
+      "type": "text",
+      "id": "product_back_label",
+      "label": "Product back button label",
+      "default": "All Vehicles"
+    },
+    {
+      "type": "text",
+      "id": "product_add_to_cart_label",
+      "label": "Add to cart label",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "product_added_to_cart_label",
+      "label": "Added to cart confirmation label",
+      "default": "Added to cart"
+    },
+    {
+      "type": "text",
+      "id": "product_related_series_heading",
+      "label": "Related Series 01 heading",
+      "default": "SERIES 01, INDIAN TERRAIN VEHICLES"
+    },
+    {
+      "type": "text",
+      "id": "product_related_collab_heading",
+      "label": "Related Collabs heading",
+      "default": "LOAM X PLAY STAPLES, EDITION 1 OF 1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "philosophy_pillar",
+      "name": "Philosophy Pillar",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Pillar eyebrow",
+          "default": "Material"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Pillar title",
+          "default": "Solid steam beechwood"
+        },
+        {
+          "type": "textarea",
+          "id": "copy",
+          "label": "Pillar description",
+          "default": "Each vehicle is shaped from seasoned European steam beechwood with smooth rounded edges and natural heft."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Play Staples Storefront",
+      "blocks": [
+        {
+          "type": "philosophy_pillar",
+          "settings": {
+            "label": "Material",
+            "title": "Solid steam beechwood",
+            "copy": "Each vehicle is shaped from seasoned European steam beechwood with smooth rounded edges and natural heft."
+          }
+        },
+        {
+          "type": "philosophy_pillar",
+          "settings": {
+            "label": "Safety",
+            "title": "Food-grade pigments",
+            "copy": "Finished in non-toxic paints and water-based sealants tested for everyday play."
+          }
+        },
+        {
+          "type": "philosophy_pillar",
+          "settings": {
+            "label": "Hardware",
+            "title": "Built with real parts",
+            "copy": "Weighted metal alloy chassis plates, free-rolling axles, silicone tire treads, and neodymium roof magnets."
+          }
+        },
+        {
+          "type": "philosophy_pillar",
+          "settings": {
+            "label": "Packaging",
+            "title": "Zero plastic waste",
+            "copy": "Every box unfolds flat into a printed road loop so even the packaging joins the play."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
