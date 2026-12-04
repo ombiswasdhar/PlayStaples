@@ -58,109 +58,16 @@ const TV_FLOAT_PRESETS: readonly TvFloatPreset[] = [
   { x: -9, y: 20, rotate: -1.4, duration: 7.4, delay: -1.6 },
 ];
 
-function getTvFloatStyle(index: number): React.CSSProperties {
+function getTvFloatStyle(index: number, scale = 1): React.CSSProperties {
   const preset = TV_FLOAT_PRESETS[index % TV_FLOAT_PRESETS.length];
   return {
-    '--float-x': `${preset.x}px`,
-    '--float-y': `${preset.y}px`,
+    '--float-x': `${(preset.x * scale).toFixed(2)}px`,
+    '--float-y': `${(preset.y * scale).toFixed(2)}px`,
     '--float-r': `${preset.rotate}deg`,
     '--float-duration': `${preset.duration}s`,
     '--float-delay': `${preset.delay}s`,
   } as React.CSSProperties;
 }
-
-interface MobileTvItem {
-  id: string;
-  src: string;
-  alt: string;
-  posClass: string;
-  tiltClass: string;
-  innerRotateClass: string;
-  imgClass?: string;
-}
-
-const MOBILE_TV_MONITORS: readonly MobileTvItem[] = [
-  {
-    id: 'tv-1',
-    src: woodPartsFlatlay,
-    alt: 'Wooden craft assembly',
-    posClass: 'top-[46px] -left-7 sm:left-2 w-[90px] h-[80px] sm:w-[152px] sm:h-[136px]',
-    tiltClass: '-rotate-[18deg]',
-    innerRotateClass: 'rotate-[1deg]',
-  },
-  {
-    id: 'tv-2',
-    src: imgImage146,
-    alt: 'Wooden car fleet',
-    posClass: 'top-[38px] -right-7 sm:right-2 w-[88px] h-[78px] sm:w-[148px] sm:h-[134px]',
-    tiltClass: 'rotate-[16deg]',
-    innerRotateClass: '-rotate-[1deg]',
-  },
-  {
-    id: 'tv-3',
-    src: rawCarsLineup,
-    alt: 'Raw wooden vehicle cutouts',
-    posClass: 'top-[225px] -right-7 sm:right-3 w-[88px] h-[78px] sm:w-[148px] sm:h-[130px]',
-    tiltClass: 'rotate-[3deg]',
-    innerRotateClass: 'rotate-0',
-  },
-  {
-    id: 'tv-4',
-    src: madrasChassisFleet,
-    alt: 'Painted chassis details',
-    posClass: 'top-[285px] -left-7 sm:left-2 w-[88px] h-[78px] sm:w-[148px] sm:h-[134px]',
-    tiltClass: 'rotate-[16deg]',
-    innerRotateClass: '-rotate-[1deg]',
-  },
-  {
-    id: 'tv-5',
-    src: ladakhStacked,
-    alt: 'Stacked wooden vehicles',
-    posClass: 'top-[485px] -right-7 sm:right-2 w-[90px] h-[80px] sm:w-[152px] sm:h-[136px]',
-    tiltClass: '-rotate-[14deg]',
-    innerRotateClass: 'rotate-0',
-  },
-  {
-    id: 'tv-6',
-    src: bombayPartsKit,
-    alt: 'Disassembled wooden parts kit',
-    posClass: 'top-[565px] -left-7 sm:left-2 w-[90px] h-[80px] sm:w-[152px] sm:h-[136px]',
-    tiltClass: '-rotate-[22deg]',
-    innerRotateClass: 'rotate-0',
-  },
-  {
-    id: 'tv-7',
-    src: twoHandsPlay,
-    alt: 'Play interaction',
-    posClass: 'top-[765px] -right-7 sm:right-2 w-[88px] h-[78px] sm:w-[148px] sm:h-[132px]',
-    tiltClass: '-rotate-[12deg]',
-    innerRotateClass: 'rotate-0',
-  },
-  {
-    id: 'tv-8',
-    src: konkanFleet,
-    alt: 'Wooden buses fleet',
-    posClass: 'top-[895px] -left-7 sm:left-2 w-[88px] h-[78px] sm:w-[146px] sm:h-[130px]',
-    tiltClass: '-rotate-[2deg]',
-    innerRotateClass: 'rotate-0',
-  },
-  {
-    id: 'tv-9',
-    src: vagatorFleet,
-    alt: 'Wooden toy vehicles on desk',
-    posClass: 'top-[1045px] -right-7 sm:right-2 w-[86px] h-[76px] sm:w-[144px] sm:h-[128px]',
-    tiltClass: 'rotate-[15deg]',
-    innerRotateClass: 'rotate-0',
-  },
-  {
-    id: 'tv-10',
-    src: trackLoopPlay,
-    alt: 'Modular wooden track play',
-    posClass: 'bottom-[42px] -left-7 sm:left-2 w-[88px] h-[78px] sm:w-[146px] sm:h-[130px]',
-    tiltClass: '-rotate-[5deg]',
-    innerRotateClass: 'rotate-0',
-  },
-];
 
 export const PhilosophySection: React.FC = () => {
   const isDesktop = useIsDesktop();
@@ -170,244 +77,595 @@ export const PhilosophySection: React.FC = () => {
       <section
         id="about"
         data-nav-surface="dark"
-        className="relative z-30 w-full overflow-hidden text-[#f5f0e8] pt-3.5 pb-12 sm:py-10"
-        style={{
-          backgroundImage:
-            'linear-gradient(84deg, rgb(32, 32, 32) 21.616%, rgb(66, 66, 66) 71.877%, rgb(94, 94, 94) 103.59%, rgb(134, 134, 134) 113.95%)',
-        }}
+        className="relative z-30 w-full overflow-hidden bg-[#202020]"
       >
-        {/* Multiplied wavy contour backdrops matching desktop */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none overflow-hidden"
-        >
-          <img
-            alt=""
-            src={img48107979052C9E92Fb4316Fe55114E649}
-            className="absolute -left-24 top-20 w-[130%] max-w-none opacity-65 mix-blend-multiply rotate-180 -scale-y-100"
-          />
-          <img
-            alt=""
-            src={img48107979052C9E92Fb4316Fe55114E649}
-            className="absolute -left-20 top-[560px] w-[130%] max-w-none opacity-65 mix-blend-multiply rotate-180"
-          />
-          <img
-            alt=""
-            src={img48107979052C9E92Fb4316Fe55114E644}
-            className="absolute -right-24 bottom-0 w-[130%] max-w-none opacity-55 mix-blend-multiply"
-          />
-        </div>
-
-        {/* Floating Tilted Red-Framed TV Monitors on Left & Right Edges */}
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-          {MOBILE_TV_MONITORS.map((tv) => (
+        <ScaledStage designWidth={393} designHeight={1441}>
+          <div className="relative w-[393px] h-[1441px] overflow-hidden text-[#f5f0e8]">
+            {/* Charcoal gradient backdrop matching Figma 474:4364 */}
             <div
-              key={tv.id}
-              className={`absolute ${tv.posClass} ${tv.tiltClass} drop-shadow-[-6px_10px_8px_rgba(0,0,0,0.42)]`}
-            >
-              <div className="relative size-full">
-                <div
-                  className={`absolute inset-[13%_11%_14%_11%] overflow-hidden bg-white ${tv.innerRotateClass}`}
-                >
-                  <img
-                    alt={tv.alt}
-                    src={tv.src}
-                    className={`size-full object-cover ${tv.imgClass ?? ''}`}
-                  />
+              className="absolute h-[1442px] left-[-41px] top-[-1px] w-[435px]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(83.67deg, rgb(32, 32, 32) 21.616%, rgb(66, 66, 66) 71.877%, rgb(94, 94, 94) 103.59%, rgb(134, 134, 134) 113.95%)',
+              }}
+            />
+
+            {/* Multiplied wavy contour backdrops matching Figma 474:4365-4371 */}
+            <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+              <div className="absolute flex h-[598.962px] items-center justify-center left-[-168.62px] mix-blend-multiply top-[279.68px] w-[480.353px]">
+                <div className="-scale-y-100 flex-none rotate-180">
+                  <div className="h-[598.962px] relative w-[480.353px] overflow-hidden">
+                    <img
+                      alt=""
+                      className="absolute h-[123.33%] left-[-0.02%] max-w-none top-[-0.02%] w-full"
+                      src={img48107979052C9E92Fb4316Fe55114E649}
+                    />
+                  </div>
                 </div>
+              </div>
+
+              <div className="absolute flex h-[598.962px] items-center justify-center left-[-168.62px] mix-blend-multiply top-[879px] w-[480.353px]">
+                <div className="flex-none rotate-180">
+                  <div className="h-[598.962px] relative w-[480.353px] overflow-hidden">
+                    <img
+                      alt=""
+                      className="absolute h-[123.33%] left-[-0.02%] max-w-none top-[-0.02%] w-full"
+                      src={img48107979052C9E92Fb4316Fe55114E649}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute flex h-[316.985px] items-center justify-center left-[-78.33px] mix-blend-multiply top-[-0.62px] w-[403.605px]">
+                <div className="flex-none rotate-180">
+                  <div className="h-[316.985px] relative w-[403.605px] opacity-75 overflow-hidden">
+                    <img
+                      alt=""
+                      className="absolute h-[127.33%] left-0 max-w-none top-0 w-full"
+                      src={img48107979052C9E92Fb4316Fe55114E644}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute h-[303.325px] left-[46.14px] mix-blend-multiply top-[53.4px] w-[403.605px] opacity-65 overflow-hidden">
                 <img
                   alt=""
-                  src={img41927765189633Adfc3D3De186846Ac96}
-                  className="relative z-10 size-full object-contain"
+                  className="absolute h-[133.06%] left-0 max-w-none top-0 w-full"
+                  src={img48107979052C9E92Fb4316Fe55114E644}
+                />
+              </div>
+
+              <div className="absolute flex h-[303.325px] items-center justify-center left-[46.14px] mix-blend-multiply top-[356.72px] w-[403.605px]">
+                <div className="-scale-y-100 flex-none">
+                  <div className="h-[303.325px] relative w-[403.605px] opacity-65 overflow-hidden">
+                    <img
+                      alt=""
+                      className="absolute h-[133.06%] left-0 max-w-none top-0 w-full"
+                      src={img48107979052C9E92Fb4316Fe55114E644}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute h-[93.14px] left-[173.46px] mix-blend-multiply top-[636.45px] w-[403.605px] opacity-65 overflow-hidden">
+                <img
+                  alt=""
+                  className="absolute h-[414.01%] left-0 max-w-none top-0 w-full"
+                  src={img48107979052C9E92Fb4316Fe55114E644}
                 />
               </div>
             </div>
-          ))}
-        </div>
 
-        {/* Top Header Ribbon: Designed for Play (left) + Engineered to Stay (right) */}
-        <div className="relative z-20 flex items-start justify-between px-3 sm:px-6">
-          <div className="flex flex-col items-start">
+            {/* Corner Marks: dESIGNED for Play (left) / Engineered to Stay (right) */}
             <img
               alt="Designed for"
               src={imgDesignedFor}
-              className="h-[14px] sm:h-[22px] w-auto object-contain"
+              className="absolute left-[7.5px] top-[3px] h-[13.5px] w-auto object-contain pointer-events-none select-none z-20"
             />
-            <img
-              alt="Play"
-              src={imgPlayWordmark}
-              className="h-[22px] sm:h-[34px] w-auto object-contain -mt-1"
-            />
-          </div>
+            <span className="absolute left-[8px] top-[16px] font-rajdhani font-medium capitalize text-[20.746px] leading-[26.686px] tracking-[1.2746px] text-white pointer-events-none select-none z-20">
+              Play
+            </span>
 
-          <div className="flex flex-col items-end">
             <img
               alt="Engineered to"
               src={imgEngineeredTo}
-              className="h-[14px] sm:h-[22px] w-auto object-contain"
+              className="absolute right-[6px] top-[3px] h-[15px] w-auto object-contain pointer-events-none select-none z-20"
             />
-            <img
-              alt="Stay"
-              src={imgStayWordmark}
-              className="h-[22px] sm:h-[34px] w-auto object-contain -mt-1"
-            />
-          </div>
-        </div>
+            <span className="absolute left-[344px] top-[16px] font-rajdhani font-medium capitalize text-[20.746px] leading-[26.686px] tracking-[1.2746px] text-white w-[44px] pointer-events-none select-none z-20">
+              Stay
+            </span>
 
-        {/* THE PHILOSOPHY Display Mark */}
-        <div className="relative z-20 flex justify-center mt-2 mb-7 sm:mb-9">
-          <img
-            alt="The Philosophy"
-            src={imgThePhilosophy}
-            className="h-[34px] sm:h-[52px] w-auto object-contain"
-          />
-        </div>
-
-        {/* 6 Staggered Editorial Philosophy Blocks between the TV edges */}
-        <div className="relative z-20 max-w-[660px] mx-auto px-[66px] sm:px-[148px] space-y-8 sm:space-y-12 text-center">
-          {/* 1. SOURCED FROM NATURE */}
-          <article className="space-y-2">
-            <h3 className="font-barlow font-black text-[24px] sm:text-[34px] leading-[0.95] tracking-[-0.5px] uppercase text-[#f5f0e8]">
-              SOURCED FROM
-              <span className="inline-flex items-center justify-center gap-2 ml-1.5">
-                <img alt="" className="size-4 sm:size-6" src={imgTree1} />
-                <span>NATURE</span>
-                <img alt="" className="size-4 sm:size-6" src={imgTree} />
-              </span>
-            </h3>
-            <p className="font-outfit font-normal text-[12px] sm:text-[15px] leading-[1.35] text-[#f5f0e8]/95">
-              Every Play Staples vehicle is handcrafted from responsibly sourced Indian hardwood. No plastic. No shortcuts. Objects that outlast trends, designed to be passed down.
-            </p>
-          </article>
-
-          {/* 2. CRAFTED FROM QUALITY */}
-          <article className="space-y-2 pl-4 sm:pl-6">
-            <h3 className="font-barlow font-black text-[24px] sm:text-[34px] leading-[0.95] tracking-[-0.5px] uppercase text-[#f5f0e8]">
-              CRAFTED FROM
-              <br />
-              <span className="inline-flex items-center justify-center gap-2">
-                <img
-                  alt=""
-                  className="h-5 sm:h-7 w-auto object-contain"
-                  src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
-                />
-                <span>QUALITY</span>
-                <img
-                  alt=""
-                  className="h-5 sm:h-7 w-auto object-contain -scale-y-100 rotate-180"
-                  src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
-                />
-              </span>
-            </h3>
-            <div className="font-outfit font-normal text-[12px] sm:text-[15px] leading-[1.35] text-[#f5f0e8]/95 space-y-2.5">
-              <p>
-                At Play Staples, we blend nature’s strength with refined design. Our toys are meticulously assembled using thoughtfully sourced beechwood and durable metals.
-              </p>
-              <p>
-                Rigorously tested for global safety and free from harmful chemicals, each piece is built to deliver beautiful, eco-friendly, and enduring play.
-              </p>
-            </div>
-          </article>
-
-          {/* 3. BUILT LOCALLY WITH CARE */}
-          <article className="space-y-2 pr-4 sm:pr-6">
-            <h3 className="font-barlow font-black text-[24px] sm:text-[34px] leading-[0.95] tracking-[-0.5px] uppercase text-[#f5f0e8]">
-              BUILT LOCALLY
-              <br />
-              <span className="inline-flex items-center justify-center gap-2">
-                <img
-                  alt=""
-                  className="size-4 sm:size-6 -scale-y-100 rotate-180"
-                  src={imgHammer}
-                />
-                <span>WITH CARE</span>
-                <img alt="" className="size-4 sm:size-6" src={imgHammer1} />
-              </span>
-            </h3>
-            <div className="font-outfit font-normal text-[12px] sm:text-[15px] leading-[1.35] text-[#f5f0e8]/95 space-y-2.5">
-              <p>
-                Proudly handcrafted in India, our toys honor the enduring artistry of toy-making. Skilled artisans meticulously shape, sand, and finish every curve by hand using eco-friendly practices.
-              </p>
-              <p>
-                By supporting local craftsmanship, we reduce our carbon footprint and deliver one-of-a-kind, timeless quality in a world of disposable goods.
-              </p>
-            </div>
-          </article>
-
-          {/* 4. FOR DREAMERS OF ALL AGES */}
-          <article className="space-y-2 pl-4 sm:pl-6">
-            <h3 className="font-barlow font-black text-[24px] sm:text-[34px] leading-[0.95] tracking-[-0.5px] uppercase text-[#f5f0e8]">
-              FOR DREAMERS OF
-              <br />
-              <span className="inline-flex items-center justify-center gap-2">
-                <img
-                  alt=""
-                  className="size-4 sm:size-6 object-cover"
-                  src={imgA235E9Ca84F4652Cc501464962A9E0Da1}
-                />
-                <span>ALL AGES</span>
-                <img
-                  alt=""
-                  className="size-4 sm:size-6 object-cover -scale-y-100 rotate-180"
-                  src={imgA235E9Ca84F4652Cc501464962A9E0Da1}
-                />
-              </span>
-            </h3>
-            <p className="font-outfit font-normal text-[12px] sm:text-[15px] leading-[1.35] text-[#f5f0e8]/95">
-              Designed for the modern human. We blend imaginative play, timeless craftsmanship, and collector’s value to bring generations together through beautifully crafted toys.
-            </p>
-          </article>
-
-          {/* 5. OPEN-ENDED PLAY */}
-          <article className="space-y-2 pr-4 sm:pr-6">
-            <h3 className="font-barlow font-black text-[24px] sm:text-[34px] leading-[0.95] tracking-[-0.5px] uppercase text-[#f5f0e8]">
-              OPEN-ENDED
-              <br />
-              <span className="inline-flex items-center justify-center gap-2">
-                <img
-                  alt=""
-                  className="h-5 sm:h-7 w-auto object-contain"
-                  src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
-                />
-                <span>PLAY</span>
-                <img
-                  alt=""
-                  className="h-5 sm:h-7 w-auto object-contain -scale-y-100 rotate-180"
-                  src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
-                />
-              </span>
-            </h3>
-            <div className="font-outfit font-normal text-[12px] sm:text-[15px] leading-[1.35] text-[#f5f0e8]/95 space-y-2.5">
-              <p>
-                We believe toys are more than objects. They are tools for storytelling and bridges between generations. In an increasingly digital world, we aim to bring back the joy of tactile, imagination-driven experiences.
-              </p>
-              <p>
-                With simple shapes and no rigid instructions, our intentionally minimalistic wooden vehicles invite children to explore boundless creativity while giving adults a nostalgic connection to their own childhoods.
-              </p>
-            </div>
-          </article>
-
-          {/* 6. TIMELESS DESIGN */}
-          <article className="space-y-2 pl-2 sm:pl-4">
-            <h3 className="font-barlow font-black text-[24px] sm:text-[34px] leading-[0.95] tracking-[-0.5px] uppercase text-[#f5f0e8] inline-flex items-center justify-center gap-1.5 flex-wrap">
+            {/* THE PHILOSOPHY Display Mark */}
+            <div className="-translate-x-1/2 absolute h-[36.008px] left-[calc(50%+0.04px)] top-[30.83px] w-[169.37px] z-20 pointer-events-none">
               <img
-                alt=""
-                className="size-4 sm:size-6 -scale-y-100 rotate-180"
-                src={imgPencil}
+                alt="THE PHILOSOPHY"
+                className="block size-full"
+                src={imgThePhilosophy}
               />
-              <span>TIMELESS DESIGN</span>
-              <img alt="" className="size-4 sm:size-6" src={imgPencil1} />
-            </h3>
-            <div className="font-outfit font-normal text-[12px] sm:text-[15px] leading-[1.35] text-[#f5f0e8]/95 space-y-2.5">
-              <p>
-                Our designs balance simplicity with elegance, creating toys that are timeless yet contemporary. Each piece is made to appeal across generations, from the young to the young-at-heart.
-              </p>
-              <p>
-                Each toy is a small piece of functional art, made to look beautiful in any setting, whether it’s a child’s playroom or an adult’s bookshelf.
-              </p>
             </div>
-          </article>
-        </div>
+
+            {/* 6 Staggered Editorial Pillars */}
+            <div className="relative z-10 inline-flex flex-col gap-[24px] items-center left-[76.76px] top-[86px] w-[232.678px]">
+              {/* 1. SOURCED FROM NATURE */}
+              <article className="grid grid-cols-[max-content] grid-rows-[max-content] place-items-start shrink-0">
+                <div className="col-start-1 row-start-1 grid grid-cols-[max-content] grid-rows-[max-content] place-items-start">
+                  <h3 className="col-start-1 row-start-1 font-barlow font-black leading-[23.085px] text-[#f5f0e8] text-[24.3px] text-center tracking-[-0.6075px] uppercase w-[182.252px]">
+                    SOURCED FROM NATURE
+                  </h3>
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[34.9px] mt-[27.63px] size-[17.028px]"
+                    src={imgTree1}
+                  />
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[129.12px] mt-[27.63px] size-[17.028px]"
+                    src={imgTree}
+                  />
+                </div>
+                <div className="col-start-1 row-start-1 ml-[0.16px] mt-[59.19px] font-rajdhani font-semibold text-[#f5f0e8] text-[13px] leading-[14px] text-justify w-[182.087px]">
+                  <p className="mb-[11px]">
+                    Every Play Staples vehicle is handcrafted from responsibly sourced Indian hardwood. No plastic. No shortcuts. Objects that outlast trends,
+                  </p>
+                  <p>designed to be passed down.</p>
+                </div>
+              </article>
+
+              {/* 2. CRAFTED FROM QUALITY */}
+              <article className="grid grid-cols-[max-content] grid-rows-[max-content] place-items-start shrink-0">
+                <div className="col-start-1 row-start-1 grid grid-cols-[max-content] grid-rows-[max-content] place-items-start">
+                  <h3 className="col-start-1 row-start-1 font-barlow font-black leading-[25.913px] text-[#f5f0e8] text-[27.277px] text-center tracking-[-0.6819px] uppercase w-[204.578px]">
+                    Crafted from Quality
+                  </h3>
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[32.88px] mt-[23.96px] h-[29.254px] w-[26.81px] object-cover pointer-events-none"
+                    src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
+                  />
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[144.71px] mt-[24.01px] h-[29.254px] w-[26.81px] object-cover -scale-y-100 rotate-180 pointer-events-none"
+                    src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
+                  />
+                </div>
+                <div className="col-start-1 row-start-1 ml-[9.3px] mt-[67.75px] font-rajdhani font-semibold text-[#f5f0e8] text-[13px] leading-[14px] text-justify w-[195px]">
+                  <p className="mb-[11px]">
+                    At Play Staples, we blend nature’s strength with refined design. Our toys are meticulously assembled using thoughtfully sourced beechwood and durable metals.
+                  </p>
+                  <p>
+                    Rigorously tested for global safety and free from harmful chemicals, each piece is built to deliver beautiful, eco-friendly, and enduring play.
+                  </p>
+                </div>
+              </article>
+
+              {/* 3. BUILT LOCALLY WITH CARE */}
+              <article className="grid grid-cols-[max-content] grid-rows-[max-content] place-items-start shrink-0">
+                <div className="col-start-1 row-start-1 ml-[11.13px] grid grid-cols-[max-content] grid-rows-[max-content] place-items-start">
+                  <h3 className="col-start-1 row-start-1 font-barlow font-black leading-[27.242px] text-[24.361px] text-center text-white tracking-[-0.7169px] uppercase w-[167.102px]">
+                    BUILT locally with care
+                  </h3>
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[18.62px] mt-[34.74px] size-[15.836px] -scale-y-100 rotate-180"
+                    src={imgHammer}
+                  />
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[132.76px] mt-[34.74px] size-[15.836px]"
+                    src={imgHammer1}
+                  />
+                </div>
+                <div className="col-start-1 row-start-1 mt-[64.48px] font-rajdhani font-semibold text-[#f5f0e8] text-[13px] leading-[14px] text-justify w-[189.125px]">
+                  <p className="mb-[11px]">
+                    Proudly handcrafted in India, our toys honor the enduring artistry of toy-making. Skilled artisans meticulously shape, sand, and finish every curve by hand using eco-friendly practices.
+                  </p>
+                  <p>
+                    By supporting local craftsmanship, we reduce our carbon footprint and deliver one-of-a-kind, timeless quality in a world of disposable goods.
+                  </p>
+                </div>
+              </article>
+
+              {/* 4. FOR DREAMERS OF ALL AGES */}
+              <article className="grid grid-cols-[max-content] grid-rows-[max-content] place-items-start shrink-0">
+                <div className="col-start-1 row-start-1 grid grid-cols-[max-content] grid-rows-[max-content] place-items-start">
+                  <h3 className="col-start-1 row-start-1 font-barlow font-black leading-[23.085px] text-[#f5f0e8] text-[24.3px] text-center tracking-[-0.6075px] uppercase w-[182.252px]">
+                    For Dreamers of All Ages
+                  </h3>
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[29.8px] mt-[26.39px] size-[18.007px] object-cover pointer-events-none"
+                    src={imgA235E9Ca84F4652Cc501464962A9E0Da1}
+                  />
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[134.74px] mt-[26.39px] size-[18.007px] object-cover -scale-y-100 rotate-180 pointer-events-none"
+                    src={imgA235E9Ca84F4652Cc501464962A9E0Da1}
+                  />
+                </div>
+                <p className="col-start-1 row-start-1 ml-[1.03px] mt-[60.92px] font-rajdhani font-semibold leading-[14px] text-[#f5f0e8] text-[13px] text-justify w-[188px]">
+                  Designed for the modern human. We blend imaginative play, timeless craftsmanship, and collector’s value to bring generations together through beautifully crafted toys.
+                </p>
+              </article>
+
+              {/* 5. OPEN-ENDED PLAY */}
+              <article className="grid grid-cols-[max-content] grid-rows-[max-content] place-items-start shrink-0">
+                <div className="col-start-1 row-start-1 ml-[16.8px] grid grid-cols-[max-content] grid-rows-[max-content] place-items-start">
+                  <h3 className="col-start-1 row-start-1 font-barlow font-black leading-[28.043px] text-[#f5f0e8] text-[29.519px] text-center tracking-[-0.738px] uppercase w-[185.556px]">
+                    Open-Ended Play
+                  </h3>
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[18.23px] mt-[25.93px] h-[31.658px] w-[29.014px] object-cover pointer-events-none"
+                    src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
+                  />
+                  <img
+                    alt=""
+                    className="col-start-1 row-start-1 ml-[139.25px] mt-[25.98px] h-[31.658px] w-[29.014px] object-cover -scale-y-100 rotate-180 pointer-events-none"
+                    src={imgD866A72A674B02Bf16E2Cc80Fb023D201}
+                  />
+                </div>
+                <div className="col-start-1 row-start-1 mt-[73.36px] font-rajdhani font-semibold text-[#f5f0e8] text-[13px] leading-[14px] text-justify w-[229.744px]">
+                  <p className="mb-[11px]">
+                    We believe toys are more than objects. They are tools for storytelling and bridges between generations. In an increasingly digital world, we aim to bring back the joy of tactile, imagination-driven experiences.
+                  </p>
+                  <p>
+                    With simple shapes and no rigid instructions, our intentionally minimalistic wooden vehicles invite children to explore boundless creativity while giving adults a nostalgic connection to their own childhoods.
+                  </p>
+                </div>
+              </article>
+
+              {/* 6. TIMELESS DESIGN */}
+              <article className="grid grid-cols-[max-content] grid-rows-[max-content] place-items-start shrink-0">
+                <h3 className="col-start-1 row-start-1 ml-[3.75px] font-barlow font-black leading-[27.877px] text-[#f5f0e8] text-[29.344px] text-center tracking-[-0.7336px] uppercase w-[220.081px]">
+                  Timeless Design
+                </h3>
+                <img
+                  alt=""
+                  className="col-start-1 row-start-1 ml-0 mt-[4.12px] size-[21.37px] -scale-y-100 rotate-180"
+                  src={imgPencil}
+                />
+                <img
+                  alt=""
+                  className="col-start-1 row-start-1 ml-[206.2px] mt-[4.12px] size-[21.37px]"
+                  src={imgPencil1}
+                />
+                <div className="col-start-1 row-start-1 ml-[4.3px] mt-[44.44px] font-rajdhani font-semibold text-[#f5f0e8] text-[13px] leading-[14px] text-justify w-[228.38px]">
+                  <p className="mb-[11px]">
+                    Our designs balance simplicity with elegance, creating toys that are timeless yet contemporary. Each piece is made to appeal across generations, from the young to the young-at-heart.
+                  </p>
+                  <p>
+                    Each toy is a small piece of functional art, made to look beautiful in any setting, whether it’s a child’s playroom or an adult’s bookshelf.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            {/* 10 Floating Tilted Red-Framed TV Monitors matching Figma 474:4431 */}
+            <div
+              aria-hidden="true"
+              className="absolute h-[1596.772px] left-[-60.22px] top-[82.27px] w-[502.348px] pointer-events-none z-20"
+            >
+              {/* TV 1: Top-left wooden assembly blocks (image 130) */}
+              <div
+                className="absolute left-[27.28px] top-[-53.17px] w-[158.44px] h-[147.22px] flex items-center justify-center animate-tv-float"
+                style={getTvFloatStyle(0, 0.26)}
+              >
+                <div className="flex-none rotate-[-3.73deg]">
+                  <div className="relative h-[137.837px] w-[149.773px]">
+                    <div className="absolute flex h-[118.02px] items-center justify-center left-[9.16px] top-[8.39px] w-[130.065px]">
+                      <div className="flex-none rotate-[-18.14deg]">
+                        <div className="h-[88.887px] relative w-[107.742px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-cover size-full"
+                            src={woodPartsFlatlay}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute flex h-[136.252px] items-center justify-center left-[0.67px] top-[0.79px] w-[148.431px]">
+                      <div className="flex-none rotate-[-17.75deg]">
+                        <div className="h-[103.805px] relative w-[122.616px]">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-bottom size-full"
+                            src={img41927765189633Adfc3D3De186846Ac96}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 2: Top-right wooden fleet (image 146) */}
+              <div
+                className="absolute inset-[-3.34%_7.79%_97.74%_72.68%] animate-tv-float"
+                style={getTvFloatStyle(1, 0.26)}
+              >
+                <div className="relative h-[89.479px] w-[98.214px]">
+                  <div className="absolute flex h-[74.678px] items-center justify-center left-[7.45px] top-[7.71px] w-[83.195px]">
+                    <div className="flex-none rotate-[15.7deg]">
+                      <div className="h-[57.855px] relative w-[70.159px] overflow-hidden bg-white">
+                        <img
+                          alt=""
+                          className="absolute inset-0 max-w-none object-cover size-full"
+                          src={imgImage146}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute flex h-[89.438px] items-center justify-center left-0 top-0 w-[98.214px]">
+                    <div className="flex-none rotate-[15.68deg] skew-x-[-0.02deg]">
+                      <div className="h-[69.77px] relative w-[82.393px]">
+                        <img
+                          alt=""
+                          className="absolute inset-0 max-w-none object-bottom size-full"
+                          src={img41927765189633Adfc3D3De186846Ac96}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 3: Upper-right raw car silhouettes (image 131) */}
+              <div
+                className="absolute left-[341.35px] top-[117.2px] w-[110.87px] h-[98.68px] flex items-center justify-center animate-tv-float"
+                style={getTvFloatStyle(2, 0.26)}
+              >
+                <div className="flex-none rotate-[-2.31deg]">
+                  <div className="relative h-[94.387px] w-[107.154px]">
+                    <div className="absolute flex h-[57.327px] items-center justify-center left-[5.84px] top-[11.69px] w-[95.679px]">
+                      <div className="flex-none rotate-[5.44deg]">
+                        <div className="h-[48.869px] relative w-[91.455px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="size-full object-cover object-center"
+                            src={rawCarsLineup}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute flex h-[94.387px] items-center justify-center left-0 top-0 w-[107.154px]">
+                      <div className="flex-none rotate-[6.43deg]">
+                        <div className="h-[83.893px] relative w-[98.374px]">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-cover size-full"
+                            src={img41927765189633Adfc3D3De186846Ac97}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 4: Upper-left black chassis fleet (image 151) */}
+              <div
+                className="absolute h-[122.45px] left-[49.37px] top-[166.04px] w-[128.604px] animate-tv-float"
+                style={getTvFloatStyle(3, 0.26)}
+              >
+                <div className="absolute flex h-[106.274px] items-center justify-center left-[10.41px] top-[8.06px] w-[110.033px]">
+                  <div className="flex-none rotate-[28.01deg]">
+                    <div className="h-[75.421px] relative w-[84.515px] overflow-hidden bg-white">
+                      <img
+                        alt=""
+                        className="absolute h-[112.06%] left-0 max-w-none top-[-2.03%] w-full"
+                        src={madrasChassisFleet}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute flex h-[122.45px] items-center justify-center left-0 top-0 w-[128.604px]">
+                  <div className="flex-none rotate-[28.68deg] skew-x-[-0.02deg]">
+                    <div className="h-[84.799px] relative w-[100.166px]">
+                      <img
+                        alt=""
+                        className="absolute inset-0 max-w-none object-bottom size-full"
+                        src={img41927765189633Adfc3D3De186846Ac96}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 5: Mid-right stacked cars (image 152) */}
+              <div
+                className="absolute flex h-[162.089px] items-center justify-center left-[330.85px] top-[352.26px] w-[166.562px] animate-tv-float"
+                style={getTvFloatStyle(4, 0.26)}
+              >
+                <div className="flex-none rotate-[-30.67deg]">
+                  <div className="drop-shadow-[-11.447px_9.231px_2.022px_rgba(0,0,0,0.25)] h-[113.534px] relative w-[126.315px]">
+                    <div className="absolute flex h-[96.826px] items-center justify-center left-[11.57px] top-[8.46px] w-[105.055px]">
+                      <div className="flex-none rotate-[13.07deg]">
+                        <div className="h-[78.595px] relative w-[89.6px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="absolute h-[114%] left-0 max-w-none top-[-10.18%] w-full"
+                            src={ladakhStacked}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute flex h-[113.534px] items-center justify-center left-0 top-0 w-[126.315px]">
+                      <div className="flex-none rotate-[12.41deg] skew-x-[-0.02deg]">
+                        <div className="h-[92.271px] relative w-[108.993px]">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-bottom size-full"
+                            src={img41927765189633Adfc3D3De186846Ac96}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 6: Mid-left parts kit (image 148) */}
+              <div
+                className="absolute flex h-[179.454px] items-center justify-center left-[5px] top-[406.46px] w-[176.424px] animate-tv-float"
+                style={getTvFloatStyle(5, 0.26)}
+              >
+                <div className="flex-none rotate-[59.56deg]">
+                  <div className="drop-shadow-[-11.973px_9.656px_2.115px_rgba(0,0,0,0.25)] h-[125.738px] relative w-[134.259px]">
+                    <div className="absolute flex h-[106.108px] items-center justify-center left-[10.13px] top-[7.6px] w-[113.507px]">
+                      <div className="flex-none rotate-[-23.34deg]">
+                        <div className="h-[76.454px] relative w-[90.632px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="absolute h-[118.54%] left-0 max-w-none top-[-4.43%] w-full"
+                            src={bombayPartsKit}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="flex-none rotate-[-23.47deg] w-[106.2px] h-[90px]">
+                        <img
+                          alt=""
+                          className="block max-w-none object-bottom size-full"
+                          src={img41927765189633Adfc3D3De186846Ac96}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 7: Lower-right hands play interaction (image 149) */}
+              <div
+                className="absolute flex h-[202.956px] items-center justify-center left-[310px] top-[611.41px] w-[214.938px] animate-tv-float"
+                style={getTvFloatStyle(6, 0.26)}
+              >
+                <div className="flex-none rotate-[33.72deg] skew-x-[-2.34deg]">
+                  <div className="drop-shadow-[-16.947px_13.667px_2.993px_rgba(0,0,0,0.25)] h-[143.222px] relative w-[157.046px]">
+                    <div className="absolute flex h-[128.295px] items-center justify-center left-[9.81px] top-[4.08px] w-[131.01px]">
+                      <div className="flex-none rotate-[-21.89deg]">
+                        <div className="h-[97.228px] relative rounded-[22.369px] w-[102.121px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="size-full object-cover object-center"
+                            src={twoHandsPlay}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute flex h-[141.134px] items-center justify-center left-0 top-0 w-[152.441px]">
+                      <div className="flex-none rotate-[-20.02deg] skew-x-[-0.02deg]">
+                        <div className="h-[105.001px] relative w-[124.029px]">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-bottom size-full"
+                            src={img41927765189633Adfc3D3De186846Ac96}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 8: Lower-left Konkan fleet (image 155) */}
+              <div
+                className="absolute flex h-[174.763px] items-center justify-center left-[-21px] top-[828.22px] w-[186.22px] animate-tv-float"
+                style={getTvFloatStyle(7, 0.26)}
+              >
+                <div className="-scale-y-100 flex-none rotate-[153.58deg] skew-x-[2.04deg]">
+                  <div className="drop-shadow-[-13.491px_10.88px_2.383px_rgba(0,0,0,0.25)] h-[128.033px] relative w-[139.801px]">
+                    <div className="absolute flex h-[108.638px] items-center justify-center left-[9.68px] top-[6.79px] w-[114.377px]">
+                      <div className="flex-none rotate-[-24.25deg]">
+                        <div className="h-[78.587px] relative w-[90.042px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="absolute h-[114.58%] left-0 max-w-none top-[-7.65%] w-full"
+                            src={konkanFleet}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute flex h-[126.813px] items-center justify-center left-0 top-0 w-[135.038px]">
+                      <div className="flex-none rotate-[-24.18deg] skew-x-[-0.02deg]">
+                        <div className="h-[90.825px] relative w-[107.284px]">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-bottom size-full"
+                            src={img41927765189633Adfc3D3De186846Ac96}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 9: Bottom-right Vagator & Konkan fleet (image 153) */}
+              <div
+                className="absolute drop-shadow-[-15.417px_12.433px_2.723px_rgba(0,0,0,0.25)] h-[96.627px] left-[375.47px] top-[1098.38px] w-[106.109px] animate-tv-float"
+                style={getTvFloatStyle(8, 0.26)}
+              >
+                <div className="absolute flex h-[83.576px] items-center justify-center left-[8.17px] top-[6.33px] w-[90.657px]">
+                  <div className="flex-none rotate-[16.1deg]">
+                    <div className="h-[65.179px] relative w-[75.542px] overflow-hidden bg-white">
+                      <img
+                        alt=""
+                        className="absolute h-[115.9%] left-0 max-w-none top-[-12.59%] w-full"
+                        src={vagatorFleet}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute flex h-[96.627px] items-center justify-center left-0 top-0 w-[106.109px]">
+                  <div className="flex-none rotate-[15.72deg] skew-x-[-0.02deg]">
+                    <div className="h-[75.343px] relative w-[88.997px]">
+                      <img
+                        alt=""
+                        className="absolute inset-0 max-w-none object-bottom size-full"
+                        src={img41927765189633Adfc3D3De186846Ac96}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* TV 10: Bottom-left modular track loop (image 150) */}
+              <div
+                className="absolute flex h-[96.08px] items-center justify-center left-[35.82px] top-[1185.95px] w-[108.621px] animate-tv-float"
+                style={getTvFloatStyle(9, 0.26)}
+              >
+                <div className="flex-none rotate-[3.99deg]">
+                  <div className="drop-shadow-[-10.389px_8.378px_1.835px_rgba(0,0,0,0.25)] h-[89.146px] relative w-[102.661px]">
+                    <div className="absolute flex h-[80.862px] items-center justify-center left-[8.55px] top-[1.51px] w-[86.856px]">
+                      <div className="flex-none rotate-[-6.59deg]">
+                        <div className="h-[72.265px] relative w-[79.087px] overflow-hidden bg-white">
+                          <img
+                            alt=""
+                            className="absolute h-[109.44%] left-0 max-w-none top-0 w-full"
+                            src={trackLoopPlay}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute flex h-[89.146px] items-center justify-center left-0 top-0 w-[102.661px]">
+                      <div className="flex-none rotate-[-4.63deg] skew-x-[-0.02deg]">
+                        <div className="h-[81.63px] relative w-[96.423px]">
+                          <img
+                            alt=""
+                            className="absolute inset-0 max-w-none object-bottom size-full"
+                            src={img41927765189633Adfc3D3De186846Ac96}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ScaledStage>
       </section>
     );
   }

@@ -74,151 +74,163 @@ export const SeriesCollectionSection: React.FC<SeriesCollectionSectionProps> = (
       <section id="series" data-nav-surface="light" className="w-full bg-white">
         <CollectionSeriesHeader className="" />
 
-        {/* Mobile & Tablet Special Edition Taxis Spotlight matching Desktop & Figma pg1 */}
+        {/* Mobile & Tablet Special Edition Taxis Spotlight matching Figma 474:4327 */}
         <div
           ref={spotlightRef}
           id="taxis"
           data-nav-surface="dark"
-          className="relative w-full overflow-hidden border-y border-black bg-[#1d1d1d] px-3 sm:px-8 pt-2.5 sm:pt-4 pb-1 text-white"
+          className="w-full border-y border-black bg-[#1d1d1d]"
         >
-          <img
-            src={img511}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 size-full object-cover object-bottom blur-[1.8px] pointer-events-none"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[rgba(34,34,34,0.48)] pointer-events-none"
-          />
+          <ScaledStage designWidth={393} designHeight={248}>
+            <div className="relative w-[393px] h-[248px] overflow-hidden bg-[#1d1d1d] text-white">
+              {/* Blurred Gateway of India arch centered behind taxi */}
+              <div className="absolute blur-[1.4px] h-[687.565px] left-[-174px] top-[-416px] w-[749.7px] pointer-events-none">
+                <div className="absolute inset-0 overflow-hidden">
+                  <img
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute h-[109.04%] left-[-0.16%] max-w-none top-0 w-full"
+                    src={img511}
+                  />
+                </div>
+                <div className="absolute bg-[rgba(34,34,34,0.44)] inset-0" />
+              </div>
 
-          <div className="relative z-10 max-w-3xl mx-auto">
-            {/* Top Row Labels */}
-            <div className="grid grid-cols-3 items-center text-[10px] sm:text-sm font-rajdhani font-semibold">
-              <span className="text-left truncate">{taxisSpotlight.topLeftLabel}</span>
-              <span className="text-center font-barlow font-black text-[18px] sm:text-[28px] leading-none tracking-[-0.4px] uppercase">
+              {/* Top Row Labels */}
+              <p className="absolute font-rajdhani font-semibold left-[24px] top-[14px] text-[9.7px] leading-none text-white whitespace-nowrap">
+                {taxisSpotlight.topLeftLabel}
+              </p>
+              <p className="-translate-x-1/2 absolute font-barlow font-black left-[196px] top-[12px] text-[21.6px] leading-[1] text-center text-white uppercase whitespace-nowrap">
                 {taxisSpotlight.badgeLabel}
-              </span>
-              <span className="text-right truncate">{taxisSpotlight.topRightLabel}</span>
-            </div>
+              </p>
+              <p className="absolute font-rajdhani font-semibold right-[16px] top-[14px] text-[9.7px] leading-none text-right text-white whitespace-nowrap">
+                {taxisSpotlight.topRightLabel}
+              </p>
 
-            {/* Secondary Row: Taxis Of The World + Kaali Peeli Accent Selector */}
-            <div className="mt-2 sm:mt-4 flex items-start justify-between gap-2">
+              {/* Left Heading: Taxis Of The World */}
               <button
                 type="button"
                 onClick={() => onOpenTaxisPage?.()}
                 title="Open Taxis of the World collection"
-                className="font-barlow font-black text-[28px] sm:text-[46px] leading-[0.88] tracking-[0.8px] text-left text-white hover:text-[#ffde17] transition-colors cursor-pointer"
+                className="absolute font-barlow font-black leading-[17.8px] left-[24px] top-[41px] text-[20.9px] tracking-[1.4px] w-[96px] text-left text-white hover:text-[#ffde17] transition-colors cursor-pointer"
               >
-                Taxis Of
-                <br />
-                The World
+                Taxis Of The World
               </button>
 
-              <div className="flex items-center gap-1.5 sm:gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onSelectProduct?.(taxisSpotlight.productId)}
-                  className="font-barlow font-extrabold text-[22px] sm:text-[40px] leading-none cursor-pointer whitespace-nowrap"
-                >
-                  <span
-                    className={
-                      activeEditionTone === 'black' ? 'text-[#ffde17]' : 'text-white'
-                    }
-                  >
-                    {taxisSpotlight.titleFirst}
-                  </span>
-                  <span
-                    className={
-                      activeEditionTone === 'yellow' ? 'text-[#ffde17]' : 'text-white'
-                    }
-                  >
-                    {taxisSpotlight.titleSecond}
-                  </span>
-                </button>
-
-                <div className="flex flex-col gap-1 sm:gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setActiveEditionTone('black')}
-                    aria-label="Highlight Kaali Black"
-                    className={`size-4 sm:size-6 rounded-full cursor-pointer transition-transform ${
-                      activeEditionTone === 'black' ? 'scale-110 ring-1 ring-[#ffde17]' : 'opacity-85'
-                    }`}
-                  >
-                    <img alt="" className="block size-full" src={imgEllipse111} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveEditionTone('yellow')}
-                    aria-label="Highlight Peeli Yellow"
-                    className={`size-4 sm:size-6 rounded-full cursor-pointer transition-transform ${
-                      activeEditionTone === 'yellow' ? 'scale-110 ring-1 ring-white' : 'opacity-85'
-                    }`}
-                  >
-                    <img alt="" className="block size-full" src={imgEllipse110} />
-                  </button>
-                </div>
+              {/* Magnet + Luggage Carrier Callout & Diagonal Arrow */}
+              <div className="absolute left-[103px] top-[110.6px] w-[22.4px] h-[23.6px] pointer-events-none">
+                <img alt="" className="block size-full" src={imgMagnetStraight} />
               </div>
-            </div>
-
-            {/* Architectural Callout Badges + Profile Car */}
-            <div className="relative mt-2 sm:mt-4">
-              <div className="flex items-center justify-center gap-1.5 text-[10px] sm:text-sm font-rajdhani font-semibold leading-tight">
-                <img alt="" className="size-5 sm:size-7 shrink-0" src={imgMagnetStraight} />
-                <div className="text-left">
-                  <p>{taxisSpotlight.calloutTop}</p>
-                  <p>{taxisSpotlight.calloutBottomLine3}</p>
-                </div>
+              <p className="-translate-x-full absolute font-rajdhani font-semibold leading-[10.1px] left-[182.2px] top-[101.6px] text-[8.8px] text-right text-white whitespace-nowrap pointer-events-none">
+                {taxisSpotlight.calloutTop}
+              </p>
+              <p className="-translate-x-full absolute font-rajdhani font-semibold leading-[10.1px] left-[182.3px] top-[111.9px] text-[8.8px] text-right text-white whitespace-nowrap pointer-events-none">
+                {taxisSpotlight.calloutBottomLine3}
+              </p>
+              <div className="absolute left-[188.7px] top-[104.4px] size-[23px] rotate-180 pointer-events-none shadow-[-2.7px_1.9px_1.5px_rgba(0,0,0,0.36)]">
                 <img
                   alt=""
-                  className="size-7 sm:size-10 rotate-180 shrink-0 drop-shadow-[-2px_2px_2px_rgba(0,0,0,0.4)]"
+                  className="absolute inset-0 max-w-none object-bottom size-full"
                   src={imgImage31}
                 />
               </div>
 
-              <div className="relative mt-1 flex items-end justify-between gap-2">
-                <div className="flex flex-col gap-2 pb-1.5 shrink-0">
-                  <div className="flex items-center gap-1 text-[10px] sm:text-sm font-rajdhani font-semibold leading-tight pl-6 sm:pl-10">
-                    <img
-                      alt=""
-                      className="size-5 sm:size-7 -rotate-90 -scale-y-100 shrink-0"
-                      src={imgLog}
-                    />
-                    <div>
-                      <p>{taxisSpotlight.calloutBottomLine1}</p>
-                      <p>{taxisSpotlight.calloutBottomLine2}</p>
-                    </div>
-                  </div>
-                  <div className="relative w-[58px] sm:w-[88px] h-[22px] sm:h-[33px]">
-                    <img
-                      alt="PlayStaples"
-                      className="size-full object-cover"
-                      src={imgWithName1}
-                    />
-                  </div>
-                </div>
+              {/* Handcrafted Wooden Toy Callout + Log Icon */}
+              <div className="absolute left-[73px] top-[170.8px] size-[20.3px] -rotate-90 -scale-y-100 pointer-events-none">
+                <img alt="" className="block size-full" src={imgLog} />
+              </div>
+              <div className="-translate-x-full absolute font-rajdhani font-semibold leading-[10.7px] left-[141.3px] top-[169.6px] text-[9.4px] text-right text-white whitespace-nowrap pointer-events-none">
+                <p>{taxisSpotlight.calloutBottomLine1}</p>
+                <p>{taxisSpotlight.calloutBottomLine2}</p>
+              </div>
 
-                <button
-                  type="button"
-                  onClick={() => onAddToCart(SPECIAL_EDITION_PRODUCT)}
-                  title="Add Kaali Peeli Special Edition to Cart"
-                  className="w-[62%] max-w-[340px] mr-4 sm:mr-14 aspect-[697/286] overflow-hidden cursor-pointer group"
+              {/* Right Kaali Peeli Interactive Link + Tone Dots */}
+              <button
+                type="button"
+                onClick={() => onSelectProduct?.(taxisSpotlight.productId)}
+                title="Open Kaali-Peeli Product Page"
+                className="-translate-x-1/2 absolute left-[316.5px] top-[121px] font-barlow font-extrabold leading-[21.3px] text-[22.9px] text-center whitespace-nowrap cursor-pointer hover:scale-[1.03] transition-transform"
+              >
+                <span
+                  className={
+                    activeEditionTone === 'black' ? 'text-[#ffde17]' : 'text-white'
+                  }
                 >
+                  {taxisSpotlight.titleFirst}
+                </span>
+                <span
+                  className={
+                    activeEditionTone === 'yellow' ? 'text-[#ffde17]' : 'text-white'
+                  }
+                >
+                  {taxisSpotlight.titleSecond}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveEditionTone('black')}
+                aria-label="Highlight Kaali Black"
+                className="absolute left-[359px] top-[115px] p-1.5 cursor-pointer"
+              >
+                <span
+                  className={`block size-[11px] rounded-full transition-transform ${
+                    activeEditionTone === 'black'
+                      ? 'scale-110 ring-1 ring-[#ffde17]'
+                      : 'opacity-85'
+                  }`}
+                >
+                  <img alt="" className="block size-full" src={imgEllipse111} />
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveEditionTone('yellow')}
+                aria-label="Highlight Peeli Yellow"
+                className="absolute left-[359px] top-[129px] p-1.5 cursor-pointer"
+              >
+                <span
+                  className={`block size-[11px] rounded-full transition-transform ${
+                    activeEditionTone === 'yellow'
+                      ? 'scale-110 ring-1 ring-white'
+                      : 'opacity-85'
+                  }`}
+                >
+                  <img alt="" className="block size-full" src={imgEllipse110} />
+                </span>
+              </button>
+
+              {/* Center Kaali-Peeli Car Profile (clickable to add Special Edition to Cart) */}
+              <button
+                type="button"
+                onClick={() => onAddToCart(SPECIAL_EDITION_PRODUCT)}
+                title="Add Kaali Peeli Special Edition to Cart"
+                className="-translate-x-1/2 -translate-y-1/2 absolute h-[122.2px] left-[calc(50%-0.5px)] top-[calc(50%+63px)] w-[270.8px] overflow-hidden cursor-pointer group"
+              >
+                <img
+                  alt="Kaali Peeli Special Edition wooden taxi"
+                  src={imgImage93}
+                  className="absolute h-[334.45%] left-[-25.23%] max-w-none top-[-108.6%] w-[150.97%] transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+
+              {/* Bottom-Left PlayStaples Signature Mark + Accent Lines */}
+              <div className="pointer-events-none">
+                <div className="absolute bg-white h-[0.6px] left-0 top-[214.7px] w-[14px]" />
+                <div className="absolute bg-white h-[0.6px] left-[6px] top-[223.2px] w-[13px]" />
+                <div className="absolute left-[24px] top-[208.6px] w-[58.2px] h-[21.7px]">
                   <img
-                    alt="Kaali Peeli Special Edition wooden taxi"
-                    src={imgImage93}
-                    className="size-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                    alt="PlayStaples"
+                    className="size-full object-cover"
+                    src={imgWithName1}
                   />
-                </button>
+                </div>
               </div>
             </div>
-          </div>
+          </ScaledStage>
         </div>
 
-        <MarqueeTicker variant="white" className="-mt-[1px]" />
-
-        {/* Horizontal 2-Up Category Carousel with Dots */}
+        {/* Horizontal 2-Up Category Carousel with Dots matching Figma 474:4301 */}
         <VehicleCategoryMobileGrid
           layout="carousel"
           onSelectCategory={onSelectCategory}

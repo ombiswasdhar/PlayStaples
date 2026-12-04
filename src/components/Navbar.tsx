@@ -264,6 +264,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, []);
 
+  // Lock body scroll while the mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   useEffect(() => {
     if (!searchOpen) return;
     const focusTimer = window.setTimeout(() => {
@@ -293,7 +303,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const isHero = surface === 'hero';
-  const isTransparentHero = isHero && !isScrolled;
+  const isTransparentHero = isHero && !isScrolled && !mobileOpen && !searchOpen;
   const isDarkOrRed = isTransparentHero || surface === 'dark' || surface === 'red';
 
   const headerThemeClass = isTransparentHero
@@ -303,6 +313,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       : surface === 'red'
         ? 'bg-[#98151b]/96 text-white border-white/25 backdrop-blur-md shadow-[0_6px_24px_rgba(120,10,16,0.28)]'
         : 'bg-white/96 text-black border-black backdrop-blur-md shadow-[0_4px_18px_rgba(0,0,0,0.06)]';
+
+  const utilityButtonClass = isTransparentHero
+    ? 'bg-black/45 backdrop-blur-sm lg:bg-transparent lg:backdrop-blur-none border-white/85 text-white hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159] active:scale-[0.97]'
+    : isDarkOrRed
+      ? 'bg-transparent border-white/75 text-white hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159] active:scale-[0.97]'
+      : 'bg-white border-black text-black hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159] active:scale-[0.97]';
 
   const linkHoverClass = isDarkOrRed
     ? 'hover:text-[#fbe353]'
@@ -380,7 +396,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       className={`sticky top-0 z-40 w-full h-[64px] -mb-[64px] border-b transition-colors duration-150 ease-out ${headerThemeClass} ${isTransparentHero ? 'drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]' : ''
         }`}
     >
-      <div className="max-w-[1920px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2.5 sm:gap-3 xl:gap-4">
+      <div className="max-w-[1920px] mx-auto h-full px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4">
         {/* Left: Brand Wordmark (reduces smoothly on scroll matching playstaples.com) */}
         <a
           href="#top"
@@ -392,7 +408,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <img
             alt="PlayStaples"
             src={brandLogoHighRes}
-            className={`w-auto object-contain transition-[height,opacity] duration-150 group-hover:opacity-85 ${isScrolled ? 'h-[28px] sm:h-[31px]' : 'h-[33px] sm:h-[37px]'
+            className={`w-auto object-contain transition-[height,opacity] duration-150 group-hover:opacity-85 ${isScrolled ? 'h-[26px] sm:h-[31px]' : 'h-[30px] sm:h-[36px]'
               } ${isDarkOrRed ? 'brightness-0 invert' : ''}`}
           />
         </a>
@@ -646,8 +662,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right Utility Cluster */}
         <div
-          className={`flex items-center gap-2.5 sm:gap-3 shrink-0 ${searchOpen ? 'flex-1 sm:flex-initial justify-end' : ''
-            }`}
+          className={`flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 shrink-0 ${
+            searchOpen ? 'flex-1 sm:flex-initial justify-end' : ''
+          }`}
         >
           <a
             href="https://www.instagram.com/playstaples"
@@ -655,18 +672,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             rel="noreferrer"
             aria-label="PlayStaples on Instagram"
             title="@playstaples on Instagram"
-            className={`hidden sm:inline-flex items-center justify-center p-1.5 transition-colors duration-200 ${isDarkOrRed
-              ? 'text-white/80 hover:text-[#fbe353]'
-              : 'text-black/75 hover:text-black'
-              }`}
+            className={`hidden sm:inline-flex items-center justify-center p-1.5 transition-colors duration-200 ${
+              isDarkOrRed
+                ? 'text-white/80 hover:text-[#fbe353]'
+                : 'text-black/75 hover:text-black'
+            }`}
           >
             <InstagramIcon className="w-[18px] h-[18px]" />
           </a>
 
           {/* Minimal Inline Search Bar */}
           <div
-            className={`relative ${searchOpen ? 'flex-1 sm:flex-initial' : ''
-              }`}
+            className={`relative ${
+              searchOpen ? 'flex-1 sm:flex-initial flex items-center gap-1.5' : ''
+            }`}
           >
             {!searchOpen && (
               <button
@@ -674,12 +693,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={toggleSearch}
                 aria-label="Open search"
                 aria-expanded={false}
-                className={`lg:hidden h-[32px] w-8 border flex items-center justify-center transition-colors duration-150 cursor-pointer ${isDarkOrRed
-                  ? 'border-white/75 text-white hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159]'
-                  : 'border-black text-black hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159]'
-                  }`}
+                className={`lg:hidden size-10 border flex items-center justify-center transition-colors duration-150 cursor-pointer ${utilityButtonClass}`}
               >
-                <Search className="w-3.5 h-3.5" />
+                <Search className="w-4 h-4" />
               </button>
             )}
 
@@ -687,16 +703,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               role="search"
               aria-label="Search vehicles"
               onSubmit={handleSearchSubmit}
-              className={`${searchOpen
-                ? 'flex w-full sm:w-[210px] lg:w-[164px]'
-                : 'hidden lg:flex w-[128px] xl:w-[164px] focus-within:w-[175px] xl:focus-within:w-[220px]'
-                } h-[32px] px-2.5 border items-center gap-1.5 transition-all duration-200 ${isDarkOrRed
-                  ? `border-white/75 text-white focus-within:border-[#fbe353] ${isTransparentHero ? 'bg-black/25' : 'bg-transparent'
-                  }`
-                  : 'border-black/80 bg-white/75 text-black focus-within:border-black focus-within:bg-white'
-                }`}
+              className={`${
+                searchOpen
+                  ? 'flex w-full sm:w-[220px] lg:w-[164px]'
+                  : 'hidden lg:flex w-[128px] xl:w-[164px] focus-within:w-[175px] xl:focus-within:w-[220px]'
+              } h-10 lg:h-[32px] px-3 lg:px-2.5 border items-center gap-2 lg:gap-1.5 transition-all duration-200 ${
+                isDarkOrRed
+                  ? `border-white/80 text-white focus-within:border-[#fbe353] ${
+                      isTransparentHero ? 'bg-black/45 backdrop-blur-sm' : 'bg-black/25'
+                    }`
+                  : 'border-black bg-white text-black focus-within:border-black'
+              }`}
             >
-              <Search className="w-3.5 h-3.5 shrink-0 opacity-75" />
+              <Search className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0 opacity-75" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -710,45 +729,56 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setSearchQuery(e.target.value);
                   setSearchFocused(true);
                 }}
-                placeholder="Search..."
+                placeholder="Search vehicles..."
                 aria-label="Search vehicles"
-                className={`flex-1 min-w-0 bg-transparent font-outfit text-xs focus:outline-none ${isDarkOrRed
-                  ? 'text-white placeholder:text-white/65'
-                  : 'text-black placeholder:text-black/45'
-                  }`}
+                className={`flex-1 min-w-0 bg-transparent font-outfit text-[16px] sm:text-sm lg:text-xs focus:outline-none ${
+                  isDarkOrRed
+                    ? 'text-white placeholder:text-white/65'
+                    : 'text-black placeholder:text-black/45'
+                }`}
               />
-              {(searchQuery || searchOpen) && (
+              {searchQuery && (
                 <button
                   type="button"
                   onClick={() => {
-                    if (searchQuery) {
-                      setSearchQuery('');
-                      searchInputRef.current?.focus();
-                    } else {
-                      setSearchOpen(false);
-                      setSearchFocused(false);
-                    }
+                    setSearchQuery('');
+                    searchInputRef.current?.focus();
                   }}
-                  aria-label={searchQuery ? 'Clear search' : 'Close search'}
-                  className="inline-flex items-center justify-center opacity-70 hover:opacity-100 transition-opacity cursor-pointer shrink-0"
+                  aria-label="Clear search"
+                  className="size-7 lg:size-auto inline-flex items-center justify-center opacity-70 hover:opacity-100 transition-opacity cursor-pointer shrink-0"
                 >
-                  <X className="w-3 h-3" />
+                  <X className="w-3.5 h-3.5 lg:w-3 lg:h-3" />
                 </button>
               )}
             </form>
 
+            {searchOpen && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setSearchFocused(false);
+                  setSearchQuery('');
+                }}
+                aria-label="Close search"
+                className={`lg:hidden size-10 shrink-0 border flex items-center justify-center transition-colors duration-150 cursor-pointer ${utilityButtonClass}`}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+
             {showSearchResults && (
-              <div className="absolute left-0 sm:left-auto sm:right-0 top-[calc(100%+8px)] w-[min(310px,calc(100vw-2rem))] bg-white text-black border border-black shadow-[0_12px_28px_rgba(0,0,0,0.14)] z-50">
+              <div className="fixed sm:absolute inset-x-3 sm:inset-x-auto sm:right-0 top-[64px] sm:top-[calc(100%+8px)] sm:w-[340px] bg-white text-black border border-black shadow-[0_12px_28px_rgba(0,0,0,0.14)] z-50">
                 {searchResults.length > 0 ? (
-                  <div className="max-h-[320px] overflow-y-auto divide-y divide-black/10">
+                  <div className="max-h-[60vh] sm:max-h-[320px] overflow-y-auto divide-y divide-black/10">
                     {searchResults.map((item) => (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => handleSelectSearchProduct(item.id)}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-[#f4f4f1] transition-colors cursor-pointer group"
+                        className="w-full min-h-[54px] flex items-center gap-3 px-3 py-2 text-left hover:bg-[#f4f4f1] active:bg-[#fbe353]/30 transition-colors cursor-pointer group"
                       >
-                        <div className="w-10 h-10 shrink-0 border border-black/15 bg-white overflow-hidden">
+                        <div className="w-11 h-11 shrink-0 border border-black/15 bg-white overflow-hidden">
                           <img
                             alt={item.title}
                             src={item.image}
@@ -767,7 +797,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     ))}
                   </div>
                 ) : (
-                  <div className="px-3 py-2.5 flex items-center justify-between gap-3">
+                  <div className="px-3.5 py-3 flex items-center justify-between gap-3">
                     <p className="font-outfit text-xs text-black/70 truncate">
                       No matches for &ldquo;{searchQuery.trim()}&rdquo;
                     </p>
@@ -797,13 +827,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               setSearchFocused(false);
               onOpenCart();
             }}
-            className={`h-[32px] px-3 sm:px-4 border flex items-center gap-2 font-barlow font-bold text-[12px] tracking-[1.6px] uppercase transition-colors duration-150 cursor-pointer ${isDarkOrRed
-              ? 'border-white/75 text-white hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159]'
-              : 'border-black text-black hover:bg-[#ff5159] hover:text-white hover:border-[#ff5159]'
-              }`}
+            aria-label={cartCount > 0 ? `Open cart, ${cartCount} items` : 'Open cart'}
+            className={`${
+              searchOpen ? 'hidden sm:inline-flex lg:inline-flex' : 'inline-flex'
+            } relative size-10 lg:w-auto lg:h-[32px] lg:px-4 border items-center justify-center lg:gap-2 font-barlow font-bold text-[12px] tracking-[1.4px] uppercase transition-colors duration-150 cursor-pointer shrink-0 ${utilityButtonClass}`}
           >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>{cartCount > 0 ? `Cart (${cartCount})` : 'Cart'}</span>
+            <ShoppingBag className="w-4 h-4 lg:w-3.5 lg:h-3.5 shrink-0" />
+            <span className="hidden lg:inline">Cart</span>
+            {cartCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 lg:static inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 bg-[#ffde17] text-black border border-black font-barlow font-extrabold text-[10px] lg:text-[11px] leading-none">
+                {cartCount}
+              </span>
+            )}
           </button>
 
           {/* Mobile Hamburger Trigger */}
@@ -816,10 +851,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className={`lg:hidden inline-flex items-center justify-center w-8 h-8 border transition-colors duration-150 cursor-pointer shrink-0 ${isDarkOrRed ? 'border-white/75 text-white' : 'border-black text-black'
-              }`}
+            className={`${
+              searchOpen ? 'hidden sm:inline-flex lg:hidden' : 'inline-flex lg:hidden'
+            } size-10 border items-center justify-center transition-colors duration-150 cursor-pointer shrink-0 ${
+              mobileOpen
+                ? 'bg-[#ff5159] text-white border-black'
+                : utilityButtonClass
+            }`}
           >
-            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
           </button>
         </div>
       </div>
@@ -828,75 +868,183 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div
         ref={progressBarRef}
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 transition-all duration-300 ${isTransparentHero ? 'opacity-0' : isDarkOrRed ? 'bg-[#fbe353]' : 'bg-[#ff5159]'
-          }`}
+        className={`pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 transition-all duration-300 ${
+          isTransparentHero ? 'opacity-0' : isDarkOrRed ? 'bg-[#fbe353]' : 'bg-[#ff5159]'
+        }`}
       />
 
-      {/* Responsive Mobile Drawer */}
+      {/* Responsive Mobile Drawer + Click-Outside Scrim */}
       {mobileOpen && (
-        <div
-          className={`lg:hidden fixed inset-x-0 top-[100%] border-b backdrop-blur-2xl px-5 py-5 space-y-5 z-50 ${panelThemeClass}`}
-        >
-          <div>
-            <p className={`font-barlow font-bold text-[10px] tracking-[2.5px] uppercase mb-2 ${mutedTextClass}`}>
-              Indian Terrain Vehicles
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {VEHICLE_MENU_ITEMS.map((item) => (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="lg:hidden fixed inset-x-0 top-[64px] h-[calc(100dvh-64px)] bg-black/50 backdrop-blur-[1px] z-40"
+          />
+
+          <nav
+            aria-label="Mobile navigation"
+            className={`lg:hidden fixed inset-x-0 top-[64px] max-h-[calc(100dvh-64px)] overflow-y-auto border-b px-4 py-4 space-y-4 z-50 ${panelThemeClass}`}
+          >
+            {/* Primary Storefront CTA */}
+            <button
+              type="button"
+              onClick={() => handleVehicleItemClick(VEHICLE_MENU_ITEMS[0])}
+              className="w-full min-h-[46px] px-4 py-2.5 bg-[#ff5159] hover:bg-[#eb3e47] active:translate-y-[1px] border border-black text-white flex items-center justify-between font-barlow font-black text-[15px] tracking-[1.6px] uppercase transition-colors cursor-pointer"
+            >
+              <span>Shop All Vehicles</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </button>
+
+            {/* Category Cards with Thumbnails matching Desktop clarity */}
+            <div>
+              <p
+                className={`font-barlow font-bold text-[10px] tracking-[2.4px] uppercase mb-2 ${mutedTextClass}`}
+              >
+                Indian Terrain Vehicles
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {VEHICLE_MENU_ITEMS.slice(1).map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => handleVehicleItemClick(item)}
+                    className={`min-h-[50px] p-1.5 border flex items-center gap-2 text-left transition-colors cursor-pointer ${subtleBorderClass} ${
+                      isDarkOrRed
+                        ? 'hover:bg-white/10 active:bg-white/15'
+                        : 'hover:bg-black/5 active:bg-[#fbe353]/35'
+                    }`}
+                  >
+                    <div className="w-9 h-9 shrink-0 bg-white border border-black/15 overflow-hidden">
+                      <img
+                        src={item.thumb}
+                        alt=""
+                        className="size-full object-cover"
+                      />
+                    </div>
+                    <span className="font-barlow font-bold text-[11.5px] leading-[1.12] tracking-[0.9px] uppercase">
+                      {item.label}
+                    </span>
+                  </button>
+                ))}
+
                 <button
-                  key={item.label}
                   type="button"
-                  onClick={() => handleVehicleItemClick(item)}
-                  className={`p-2.5 border text-left font-barlow font-bold text-[12px] tracking-[1.2px] uppercase cursor-pointer ${subtleBorderClass}`}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onNavigate('taxis');
+                  }}
+                  className={`min-h-[50px] p-1.5 border flex items-center gap-2 text-left transition-colors cursor-pointer ${subtleBorderClass} ${
+                    isDarkOrRed
+                      ? 'hover:bg-white/10 active:bg-white/15'
+                      : 'hover:bg-black/5 active:bg-[#fbe353]/35'
+                  }`}
                 >
-                  {item.label}
+                  <div className="w-9 h-9 shrink-0 bg-white border border-black/15 overflow-hidden">
+                    <img
+                      src={prodKaaliPeeliSide}
+                      alt=""
+                      className="size-full object-cover"
+                    />
+                  </div>
+                  <span className="font-barlow font-bold text-[11.5px] leading-[1.12] tracking-[0.9px] uppercase">
+                    Taxis of the World
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* 44px+ Tactile Destination Grid */}
+            <div className={`grid grid-cols-2 border ${subtleBorderClass}`}>
+              {[
+                {
+                  label: 'Home',
+                  active: activeRouteKey === 'home',
+                  action: () => triggerHomeLogo(),
+                },
+                {
+                  label: 'Kaali-Peeli',
+                  active: activeRouteKey === 'product:kaali-peeli',
+                  action: () =>
+                    onSelectProduct ? onSelectProduct('kaali-peeli') : onNavigate('taxis'),
+                },
+                {
+                  label: 'Collabs',
+                  active: activeRouteKey === 'collabs',
+                  action: () => onNavigate('collabs'),
+                },
+                {
+                  label: 'About',
+                  active: activeRouteKey === 'about',
+                  action: () => onNavigate('about'),
+                },
+                {
+                  label: 'Packaging',
+                  active: activeRouteKey === 'about:packaging',
+                  action: () => onNavigate('about:packaging'),
+                },
+                {
+                  label: 'Contact',
+                  active: activeRouteKey === 'contact',
+                  action: () => onNavigate('contact'),
+                },
+              ].map((link, idx) => (
+                <button
+                  key={link.label}
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    link.action();
+                  }}
+                  className={`min-h-[44px] px-3 flex items-center justify-between font-barlow font-bold text-[12.5px] tracking-[1.4px] uppercase transition-colors cursor-pointer ${
+                    idx % 2 === 0 ? `border-r ${subtleBorderClass}` : ''
+                  } ${idx < 4 ? `border-b ${subtleBorderClass}` : ''} ${
+                    link.active
+                      ? isDarkOrRed
+                        ? 'bg-[#fbe353] text-black'
+                        : 'bg-black text-white'
+                      : isDarkOrRed
+                        ? 'hover:bg-white/10 active:bg-white/15'
+                        : 'hover:bg-black/5 active:bg-[#fbe353]/35'
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                 </button>
               ))}
             </div>
-          </div>
 
-          <div className={`border-t pt-4 flex flex-wrap gap-3 ${subtleBorderClass}`}>
-            {[
-              {
-                label: 'Home',
-                action: () => triggerHomeLogo(),
-              },
-              {
-                label: 'Kaali-Peeli',
-                action: () =>
-                  onSelectProduct ? onSelectProduct('kaali-peeli') : onNavigate('taxis'),
-              },
-              { label: 'Taxis', action: () => onNavigate('taxis') },
-              { label: 'Collabs', action: () => onNavigate('collabs') },
-              { label: 'About', action: () => onNavigate('about') },
-              { label: 'Packaging', action: () => onNavigate('about:packaging') },
-              { label: 'Contact', action: () => onNavigate('contact') },
-            ].map((link) => (
+            {/* Utility Footer Row */}
+            <div className="flex items-center justify-between gap-2.5">
+              <a
+                href="https://www.instagram.com/playstaples"
+                target="_blank"
+                rel="noreferrer"
+                className={`min-h-[44px] flex-1 px-3 border inline-flex items-center justify-center gap-1.5 font-rajdhani font-semibold text-xs tracking-[1.4px] uppercase transition-colors ${subtleBorderClass} ${
+                  isDarkOrRed ? 'hover:bg-white/10' : 'hover:bg-black/5'
+                }`}
+              >
+                <InstagramIcon className="w-3.5 h-3.5" />
+                <span>@playstaples</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+
               <button
-                key={link.label}
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  link.action();
+                  onOpenCart();
                 }}
-                className="font-barlow font-semibold text-[13px] tracking-[1.6px] uppercase hover:underline cursor-pointer"
+                className={`min-h-[44px] px-4 border inline-flex items-center justify-center gap-2 font-barlow font-bold text-xs tracking-[1.4px] uppercase transition-colors cursor-pointer ${subtleBorderClass} ${
+                  isDarkOrRed ? 'hover:bg-white/10' : 'hover:bg-black/5'
+                }`}
               >
-                {link.label}
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Bag ({cartCount})</span>
               </button>
-            ))}
-          </div>
-
-          <a
-            href="https://www.instagram.com/playstaples"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-rajdhani font-semibold text-xs tracking-[1.5px] uppercase opacity-75 hover:opacity-100"
-          >
-            <InstagramIcon className="w-3.5 h-3.5" />
-            <span>@playstaples</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
+            </div>
+          </nav>
+        </>
       )}
     </header>
   );
