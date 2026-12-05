@@ -397,74 +397,85 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </section>
       )}
 
+      {activeEntry && (
+        <MarqueeTicker variant="white" className="md:hidden -mt-[1px]" />
+      )}
+
       {/* 3-Column Editorial Grid Layout */}
       <section
         aria-label="Play Staples About Sections"
         className="w-full bg-black border-b border-black"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-black">
-          {ABOUT_SECTIONS.map((entry) => {
+          {ABOUT_SECTIONS.map((entry, idx) => {
             const isSelected = activeEntry?.slug === entry.slug;
             const coverItem = entry.gallery[0];
             return (
-              <article
-                key={entry.slug}
-                data-about-card={entry.slug}
-                onClick={() => openEntry(entry.slug)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openEntry(entry.slug);
-                  }
-                }}
-                className={`bg-white flex flex-col justify-between cursor-pointer group transition-colors ${
-                  isSelected ? 'bg-[#fcfbf5]' : 'hover:bg-[#fcfcfb]'
-                }`}
-              >
-                <div>
-                  {/* Cover Photo Container */}
-                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-black bg-white">
-                    <img
-                      src={coverItem.src}
-                      alt={coverItem.alt}
-                      loading="lazy"
-                      className={`block size-full transition-transform duration-500 group-hover:scale-105 ${
-                        coverItem.fit === 'contain'
-                          ? 'object-contain p-3 sm:p-4'
-                          : 'object-cover'
-                      }`}
-                    />
-                  </div>
-
-                  {/* Card Copy */}
-                  <div className="p-5 sm:p-6 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 font-rajdhani font-semibold text-xs tracking-[2px] uppercase text-[#7a7a6e]">
-                      <span>{entry.category}</span>
-                      <span>{entry.metaSecondary}</span>
+              <React.Fragment key={entry.slug}>
+                <article
+                  data-about-card={entry.slug}
+                  onClick={() => openEntry(entry.slug)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openEntry(entry.slug);
+                    }
+                  }}
+                  className={`bg-white flex flex-col justify-between cursor-pointer group transition-colors ${
+                    isSelected ? 'bg-[#fcfbf5]' : 'hover:bg-[#fcfcfb]'
+                  }`}
+                >
+                  <div>
+                    {/* Cover Photo Container */}
+                    <div className="aspect-[16/9] w-full overflow-hidden border-b border-black bg-white">
+                      <img
+                        src={coverItem.src}
+                        alt={coverItem.alt}
+                        loading="lazy"
+                        className={`block size-full transition-transform duration-500 group-hover:scale-105 ${
+                          coverItem.fit === 'contain'
+                            ? 'object-contain p-3 sm:p-4'
+                            : 'object-cover'
+                        }`}
+                      />
                     </div>
 
-                    <h2 className="font-barlow font-black text-2xl sm:text-[28px] leading-[1.04] uppercase text-black group-hover:text-[#ff5159] transition-colors">
-                      {entry.title}
-                    </h2>
+                    {/* Card Copy */}
+                    <div className="p-5 sm:p-6 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 font-rajdhani font-semibold text-xs tracking-[2px] uppercase text-[#7a7a6e]">
+                        <span>{entry.category}</span>
+                        <span>{entry.metaSecondary}</span>
+                      </div>
 
-                    <p className="font-outfit text-sm sm:text-[15px] leading-[1.6] text-black/80 line-clamp-3">
-                      {entry.tagline}
-                    </p>
+                      <h2 className="font-barlow font-black text-2xl sm:text-[28px] leading-[1.04] uppercase text-black group-hover:text-[#ff5159] transition-colors">
+                        {entry.title}
+                      </h2>
+
+                      <p className="font-outfit text-sm sm:text-[15px] leading-[1.6] text-black/80 line-clamp-3">
+                        {entry.tagline}
+                      </p>
+                    </div>
                   </div>
-                </div>
 
-                {/* Bottom Action Footer */}
-                <div className="border-t border-black/15 px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
-                  <span className="font-barlow font-bold text-[11px] tracking-[1.6px] uppercase text-black/60">
-                    {entry.metaPrimary}
-                  </span>
-                  <span className="font-rajdhani font-semibold text-sm uppercase tracking-[1.2px] text-black underline underline-offset-4 group-hover:text-[#ff5159] transition-colors">
-                    {isSelected ? 'Reading now' : 'Read section'}
-                  </span>
-                </div>
-              </article>
+                  {/* Bottom Action Footer */}
+                  <div className="border-t border-black/15 px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+                    <span className="font-barlow font-bold text-[11px] tracking-[1.6px] uppercase text-black/60">
+                      {entry.metaPrimary}
+                    </span>
+                    <span className="font-rajdhani font-semibold text-sm uppercase tracking-[1.2px] text-black underline underline-offset-4 group-hover:text-[#ff5159] transition-colors">
+                      {isSelected ? 'Reading now' : 'Read section'}
+                    </span>
+                  </div>
+                </article>
+
+                {idx < ABOUT_SECTIONS.length - 1 && (
+                  <div className="md:hidden bg-white">
+                    <MarqueeTicker variant="white" className="border-y-0" />
+                  </div>
+                )}
+              </React.Fragment>
             );
           })}
         </div>

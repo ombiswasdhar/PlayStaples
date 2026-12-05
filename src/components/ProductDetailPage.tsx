@@ -1129,6 +1129,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </div>
             </div>
           </section>
+
+          {/* White Marquee Ticker separating Related Vehicles and Customer Reviews on mobile */}
+          <MarqueeTicker variant="white" className="relative z-10 -mt-[1px]" />
         </>
       )}
 
