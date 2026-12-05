@@ -16,7 +16,7 @@ export const MarqueeTicker: React.FC<MarqueeTickerProps> = ({
 
   const bgClass = isRed ? 'bg-[#ff5159]' : 'bg-white';
   const borderClass = isTilted
-    ? 'border-[1.5px] border-black border-solid'
+    ? 'border border-black border-solid lg:border-[1.5px]'
     : 'border-y border-black border-solid';
   const textColor = isRed
     ? 'text-[#f5f0e8]'
@@ -24,10 +24,12 @@ export const MarqueeTicker: React.FC<MarqueeTickerProps> = ({
       ? 'text-[#0a0a0a]'
       : 'text-black';
   const textSize = isTilted
-    ? 'text-[15.683px] leading-[23.524px] tracking-[3.4502px]'
-    : 'text-[12.48px] leading-[18.72px] tracking-[2.7456px]';
+    ? 'text-[8.5px] leading-none tracking-[1.7px] sm:text-[12px] sm:leading-[18px] sm:tracking-[2.6px] lg:text-[15.683px] lg:leading-[23.524px] lg:tracking-[3.4502px]'
+    : 'text-[8px] leading-none tracking-[1.5px] sm:text-[10.5px] sm:leading-[15px] sm:tracking-[2.1px] lg:text-[12.48px] lg:leading-[18.72px] lg:tracking-[2.7456px]';
 
-  const heightClass = isTilted ? 'h-[48px]' : 'h-[45px]';
+  const heightClass = isTilted
+    ? 'h-[24px] sm:h-[34px] lg:h-[48px]'
+    : 'h-[22px] sm:h-[32px] lg:h-[45px]';
 
   return (
     <div
